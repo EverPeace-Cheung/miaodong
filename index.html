@@ -164,8 +164,10 @@ html{overscroll-behavior:none}html:has(#play:not([hidden]),#ev:not([hidden]),#vo
 .ask>div{background:#fff;border-radius:30px;padding:28px 22px 22px;width:min(100%,330px);display:grid;gap:12px;text-align:center;font-weight:600;font-size:18px}
 .ask .big{margin-top:8px}
 .low{place-items:end center;padding:12px 12px calc(env(safe-area-inset-bottom,0px) + 12px);background:#2a211e40}
-.ask.low>div{max-height:calc(100svh - 24px);overflow:hidden auto;width:min(100%,440px);border-radius:42px;padding:16px 18px 20px;gap:16px;text-align:left;font-weight:500;font-size:16px;animation:up .42s cubic-bezier(.25,1.2,.4,1)}
-@keyframes up{from{transform:translateY(60%);opacity:0}}
+.ask.low>div{max-height:calc(100svh - 24px);overflow:hidden auto;width:min(100%,440px);border-radius:42px;padding:16px 18px 20px;gap:16px;text-align:left;font-weight:500;font-size:16px;animation:up .46s cubic-bezier(.2,.85,.25,1)}.low{animation:fade .3s ease-out}
+.ask:not(.low)>div,.ns{animation:pop .3s cubic-bezier(.25,1.35,.45,1)}@keyframes pop{from{opacity:0;scale:.94}}
+.gh{position:absolute!important;margin:0!important;pointer-events:none}
+@keyframes up{from{transform:translateY(100%)}}
 .hd{display:flex;justify-content:space-between;align-items:center;padding-left:8px;font-size:17px;font-weight:600}
 .low .alt{width:100%}
 .sc{text-align:center;font:500 64px/1.1 var(--wide);letter-spacing:-.03em;margin:6px 0 6px}.sc small{font-size:30px;letter-spacing:0;color:var(--soft)}
@@ -253,7 +255,7 @@ button.hs{width:100%;min-height:44px}button.hs+button.hs{border-top:1px solid #1
 
 
 /* 词卡、记录、我的 */
-.pane{animation:rise .42s cubic-bezier(.2,.8,.25,1)}@keyframes rise{from{opacity:0;transform:translateY(14px)}}@keyframes fade{from{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}@keyframes fade{from{opacity:0}}
 .pane h2{display:flex;align-items:baseline;gap:9px;margin:6px 0 0;font-size:23px;line-height:1.35;font-weight:600}
 :is(.pane h2,.ent>button,#go)[data-e]::after{content:attr(data-e);font:500 13px/1 var(--wide);color:var(--soft);letter-spacing:0;text-indent:0}.ent>button[data-e]::after{color:color-mix(in srgb,var(--ink) 72%,transparent)}.ent.busy>button::after,[data-p="1"]::after{opacity:.5}.ent.busy>button::after{display:none}
 .pane h3{margin:0 0 12px;font-size:14px;font-weight:600}.sub{margin:2px 0 0;color:var(--soft);font-size:13px}
@@ -453,11 +455,18 @@ const I={play:'<svg width="18" height="18" viewBox="0 0 18 18" fill="currentColo
 document.querySelectorAll("h1 path").forEach((p,i)=>p.style.setProperty("--i",i));
 $("prev").innerHTML=I.back;
 
+// 这一段要放在 drawSet 前面：打开网页时 drawSet 就会用到（存档停在中级、高级的人）
+const calm=matchMedia("(prefers-reduced-motion:reduce)");
+// ---------- 动效（她给的教程，2026 年 12 月 24 日）：先快后慢、小的轻快大的稳、一个接一个、尾巴晚半拍、手一动就动、只弹一下
+// 都用 translate / scale / rotate，不碰按键手感用的 transform；手机开了“减弱动态效果”就都不动
+const OUT="cubic-bezier(.2,.8,.25,1)",SPR="cubic-bezier(.3,1.35,.5,1)",
+  mo=(el,k,o)=>calm.matches||!el||!el.animate?null:(()=>{try{return el.animate(k,{fill:"backwards",easing:OUT,duration:280,...o})}catch(e){return null}})(),
+  row=(l,k,o,gap=45)=>[...l].forEach((e,i)=>mo(e,k,{...o,delay:(o.delay||0)+Math.min(i,7)*gap}));
 function drawSet(){
   document.querySelectorAll(".seg").forEach(el=>{const k=el.dataset.k,i=OPT[k].findIndex(o=>o[0]===set[k]);
     if(!el.querySelector(".th")){el.style.setProperty("--n",OPT[k].length);
       el.innerHTML='<i class="th"></i>'+OPT[k].map(([v,t],i)=>`<button data-v="${v}">${k==="noise"?`<svg width="26" height="11" viewBox="0 0 44 18" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${NOISE[i]}"/></svg>`:`<svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${ICON[k][i]}"/></svg>`}${t}</button>`).join("")}
-    else if(+el.dataset.i!==i){const t=el.querySelector(".th");t.classList.remove("go");void t.offsetWidth;t.classList.add("go");if(k==="lv")drawTrain()}   // 换级别，下面的内容马上跟着换
+    else if(+el.dataset.i!==i){const t=el.querySelector(".th");t.classList.remove("go");void t.offsetWidth;t.classList.add("go");if(k==="lv"){drawTrain();if($("trL").offsetParent)row($("trL").children,[{opacity:0,translate:"0 14px"},{opacity:1,translate:"0 0"}],{duration:340})}}   // 换级别，下面的内容马上跟着换
     el.dataset.i=i;el.style.setProperty("--i",i);
     el.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",i===j));
     if(el.glass)el.glass.run()});
@@ -738,7 +747,7 @@ function prep(q){const n=EX[q.id].L===3?set.noise:-1;if(q.nz===undefined)q.nz=Ma
   return q.pr}
 const load1=(list,cb,bad)=>{hush();const me=tok;make(list).then(k=>{if(me===tok)speak(k,cb,bad)},()=>{if(me===tok){noSound(1);(bad||cb)()}})};   // 点一下就听（不加嘈杂声）
 const HINT={env:"这是什么声音？",far:"听声音，选词语",ci:"听声音，选词语",zi:"听到的是哪个字？",gap:"听句子，选词语",ju:"听到的是哪一句？",miao:"听描述，选图片",dig:"听到的是几？",num:"听到的是多少？",code:"听到的是哪一组？",mem:"记住顺序，再选",say:"先听完，再回答"};
-function sayBtn(st){const b=$("say"),w=st==="wave",ld=st==="load";b.disabled=w||ld;$("spk").classList.toggle("on",w);b.className=st==="again"||ans[idx]!==undefined?"alt":"big";
+function sayBtn(st){const b=$("say"),w=st==="wave",ld=st==="load";b.disabled=w||ld;b.className=st==="again"||ans[idx]!==undefined?"alt":"big";
   b.innerHTML=w?I.wave+"播放中":ld?'<i class="spin"></i>准备中':st==="again"?I.again+"再听一遍":I.play+"播放";LENS[1].play(w);if(st==="again"&&spent()){b.disabled=true;b.innerHTML="听过两遍了"}}
 function cap(t){const c=$("cap");c.textContent=t||"";c.parentNode.classList.toggle("gp",!$("play").hidden&&!!cur()?.gap);c.classList.toggle("sm",(t||"").length>14)}
 function dots(id,at){$(id).innerHTML=qs.map((q,i)=>`<i class="${ans[i]===undefined?"":exam>=0?"a":ans[i]===q.pick?"y":"n"}${i===at?" c":""}"></i>`).join("")}
@@ -769,28 +778,48 @@ function render(){
   else if(q.ask&&heard===q.sk){sayBtn("again");cap(q.ask);tiles()}          // 故事已经听过了：直接回答，也可以再听一遍
   else{sayBtn("play");cap(HINT[K]);tiles("wait");}
 }
+const nxIn=()=>{const n=$("next"),h=n.classList.contains("hide");n.textContent=nxT();n.classList.remove("hide");if(h)mo(n,[{opacity:0,translate:"0 10px"},{opacity:1,translate:"0 0"}],{duration:300,delay:120})};
 const nxT=()=>idx<qs.length-1?"下一题":exam===4?"看报告":exam>=0?"交卷":"看结果",hk=q=>q.sk||idx,spent=()=>exam>=0&&(PL[hk(cur())]||0)>1;   // 测评：每题（每个故事）最多听两遍
 const ask0=q=>q.ask||q.gap||"",after=q=>exam>=0?ask0(q):q.ask||q.p[q.pick][4]||"";                  // 答完才写出原话
 function playMain(){
   const q=cur(),d=ans[idx]!==undefined;if(spent())return say1("这里每题最多听两遍");
   if(!q.ok||q.pn!==(EX[q.id].L===3?set.noise:-1)){hush();const me=tok;sayBtn("load");prep(q).then(()=>{if(me===tok&&q===cur()&&!$("play").hidden)playMain()},()=>{if(me===tok&&q===cur()){sayBtn(d?"again":"play");noSound(1)}});return}
   if(exam>=0)PL[hk(q)]=(PL[hk(q)]||0)+1;sayBtn("wave");if(d&&exam<0)tiles("",q.pick);const wt=()=>ans[idx]===undefined&&$("opts").querySelector(".wait");
-  speak(q.ok,()=>{sayBtn("again");if(q.ask)heard=q.sk;if(wt()){cap(ask0(q));tiles()}},
+  speak(q.ok,()=>{sayBtn("again");if(q.ask)heard=q.sk;if(wt()){cap(ask0(q));tiles();deal()}},
     ()=>{if(exam>=0)PL[hk(q)]--;if(wt())sayBtn("play");else sayBtn("again")});       // 没声音：不亮答案，留着再听
 }
 $("say").onclick=playMain;$("horn2").onclick=()=>{if(!$("say").disabled)playMain()};
 $("opts").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=+b.dataset.k,q=cur();
-  if(exam>=0){hush();beat();ans[idx]=k;if(q.ask)heard=q.sk;sayBtn("again");tiles();dots("dots",idx);$("next").textContent=nxT();$("next").classList.remove("hide");$("live").textContent="选了"+q.p[k][0]}
+  if(exam>=0){hush();beat();ans[idx]=k;if(q.ask)heard=q.sk;sayBtn("again");tiles();cheer(k,q);dots("dots",idx);nxIn();$("live").textContent="选了"+q.p[k][0]}
   else if(ans[idx]===undefined){
-    hush();ans[idx]=k;note(k===q.pick,tagOf(q));if(q.ask)heard=q.sk;sayBtn("again");cap(after(q));tiles();dots("dots",idx);$("next").textContent=nxT();$("next").classList.remove("hide");
+    hush();ans[idx]=k;note(k===q.pick,tagOf(q));if(q.ask)heard=q.sk;sayBtn("again");cap(after(q));tiles();cheer(k,q);dots("dots",idx);nxIn();
     $("live").textContent=(k===q.pick?"答对了，":"答错了，")+"听到的是"+q.p[q.pick][0];
   }else if(q.p[k][3]){tiles("",k);sayBtn("wave");load1(q.p[k][3],()=>sayBtn("again"))}
 };
 
 // 液态玻璃：把音箱画成贴图，在着色器里按透镜弯曲，边缘带色散，按下和播放时像水一样晃
 const VS="attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5)*vec2(240.,300.);gl_Position=vec4(a,0.,1.);}";
-const calm=matchMedia("(prefers-reduced-motion:reduce)");
-const LENS=[...document.querySelectorAll(".spk")].map(el=>({play(w){el.classList.toggle("on",!!w)}}));   // 播放：声音流进耳朵，小人往上爬（练习里是猫靠着音响：音响震动，猫点头、抖耳朵、爪子打拍子、甩尾巴）
+// 选项一个接一个出来
+const deal=()=>{const b=$("opts"),L=b.classList.contains("lst");row(b.children,L?[{opacity:0,translate:"0 10px"},{opacity:1,translate:"0 0"}]:[{opacity:0,scale:.84},{opacity:1,scale:1}],{duration:L?260:320,easing:L?OUT:SPR})};
+// 换题：旧的轻轻走开，新的跟上来
+function ghost(){document.querySelectorAll(".gh").forEach(e=>e.remove());const b=$("opts");if(calm.matches||!b.animate||!b.children.length)return;const r=b.getBoundingClientRect(),o=$("play").getBoundingClientRect(),g=b.cloneNode(true);g.removeAttribute("id");g.classList.add("gh");g.setAttribute("aria-hidden","true");g.inert=true;
+  g.style.cssText=`left:${r.left-o.left}px;top:${r.top-o.top}px;width:${r.width}px`;$("play").append(g);return g}
+function turn(dir,f){const g=ghost();f();if(g){const a=mo(g,[{opacity:1,translate:"0 0"},{opacity:0,translate:-18*dir+"px 0"}],{duration:140,easing:"ease-in",fill:"both"}),x=()=>g.remove();if(a)a.onfinish=x;setTimeout(x,220)}
+  mo($("cap"),[{opacity:0,translate:14*dir+"px 0"},{opacity:1,translate:"0 0"}],{duration:240,delay:50});row($("opts").children,[{opacity:0,translate:26*dir+"px 0"},{opacity:1,translate:"0 0"}],{duration:280,delay:50},30)}
+// 选完：对的那张轻轻弹一下，对勾晚半拍；选错的不晃
+function cheer(k,q){const b=$("opts").children,L=$("opts").classList.contains("lst"),w=exam>=0?k:q.pick;mo(b[w],[{scale:1},{scale:L?1.025:1.07,offset:.42,easing:"ease-in-out"},{scale:1}],{duration:380,delay:140});
+  if(exam<0)row($("opts").querySelectorAll("u"),[{opacity:0,scale:.3},{opacity:1,scale:1}],{duration:280,delay:240,easing:SPR},60)}
+// 板块里的卡片从上往下依次出来（只动屏幕里看得到的）
+function cards(){const p=$("p"+set.tab);if(!p||!p.offsetHeight)return;const H=innerHeight;row([...p.children].flatMap(e=>e.id==="trL"||e.id==="voL"?[...e.children]:[e]).filter(e=>{const r=e.getBoundingClientRect();return r.height&&r.top<H}),[{opacity:0,translate:"0 16px"},{opacity:1,translate:"0 0"}],{duration:380},45)}
+// 声音停了：身子先停，耳朵、尾巴晚半拍才停。先记下停之前的样子，从那里慢慢晃回平时的样子
+const LIMB=[[".hd2,.pk",0,300,0],[".cone",0,240,0],[".pt",30,300,0],[".e1,.ea",90,560,4],[".e2,.eb",130,600,4],[".tl",60,1050,8]],
+  pose=e=>{const m=new DOMMatrixReadOnly(getComputedStyle(e).transform);return{r:Math.atan2(m.b,m.a)*180/Math.PI,s:Math.hypot(m.a,m.b),y:m.f}};
+function settle(el){const art=el.parentNode.querySelector(".art"),L=art?LIMB.flatMap(([q,d,t,k])=>[...art.querySelectorAll(q)].map(e=>({e,d,t,k,a:pose(e)}))):[];
+  return()=>L.map(({e,d,t,k,a})=>{const b=pose(e),r=a.r-b.r,y=a.y-b.y,s=a.s/(b.s||1),g=r<0?-1:1;
+    if(k)return mo(e,[{rotate:r+"deg",easing:"ease-out"},{rotate:g*k+"deg",offset:.28,easing:"ease-in-out"},{rotate:-g*k*.4+"deg",offset:.56,easing:"ease-in-out"},{rotate:g*k*.14+"deg",offset:.8,easing:"ease-in-out"},{rotate:"0deg"}],{duration:t,delay:d,easing:"linear"});
+    return mo(e,[{rotate:r+"deg",scale:s,translate:e.classList.contains("pk")?`0 ${y}px`:"0 0"},{rotate:"0deg",scale:1,translate:"0 0"}],{duration:t,delay:d})}).filter(Boolean)}
+const LENS=[...document.querySelectorAll(".spk")].map(el=>{let A=[];return{play(w){const was=el.classList.contains("on");if(was===!!w)return;A.forEach(a=>a.cancel());A=[];
+  const f=!w&&!calm.matches&&el.offsetParent?safe(()=>settle(el)):null;el.classList.toggle("on",!!w);if(f)A=safe(f)||[]}}});   // 播放：声音流进耳朵，小人往上爬（练习里是猫靠着音响：音响震动，猫点头、抖耳朵、爪子打拍子、甩尾巴）
 
 // 选项栏：平时是一块灰底，按住时鼓成透明玻璃（参考 iPhone 底部栏）
 const FS2=`precision highp float;varying vec2 v;uniform sampler2D tx;
@@ -1137,7 +1166,7 @@ function finish(){
   $("homeT").textContent=["回主页","回训练","回记录","回主页"][from];$("yes").textContent=$("homeT").textContent;
   show("end");
 }
-const home=()=>{hush();voOff();pauseT();exam=-1;$("sheet").hidden=true;$("ask").hidden=true;show("start");hello()};
+const home=()=>{hush();voOff();pauseT();exam=-1;$("sheet").hidden=true;$("ask").hidden=true;show("start");hello();if(set.tab)cards()};
 $("go").onclick=$("horn").onclick=()=>go2(nextUp());$("redo").onclick=()=>qT>=0?goT(qT):exId?go(exId):booked().length?bookRound():go2(nextUp());
 $("trL").onclick=e=>{if(e.target.closest("#goT")){const L=set.lv;return!openL(L)?say1(lockT(L)):!done(L)?say1(`先把${LVN[L]}剩下的 ${leftIn(L)} 项练过，就能考了`):goT(L)}const b=e.target.closest(".it");if(!b)return;if(openL(set.lv))return go(b.dataset.id);say1(lockT(set.lv))};
 $("home").onclick=$("yes").onclick=()=>{set.tab=from===3?0:from;drawSet();home()};
@@ -1148,11 +1177,14 @@ $("pgL").onclick=e=>{const p=e.target.closest(".pr"),i=e.target.closest(".pi");i
 $("bkGo").onclick=bookRound;$("bkM").onclick=()=>{more=!more;drawBook()};
 $("bkW").onclick=e=>{const b=e.target.closest(".w");if(!b)return;document.querySelectorAll(".w.on").forEach(x=>x.classList.remove("on"));b.classList.add("on");load1(snd(back1(b.dataset.w)),()=>b.classList.remove("on"))};
 [...$("wkS").children].forEach((b,i)=>b.onclick=()=>{wkT=!i;hello()});
-const sheet=o=>{$("sheet").hidden=!o;if(o)spd();if(o)$("shut").focus({preventScroll:true})};
+let shA=[];const sheet=o=>{const s=$("sheet");shA.forEach(a=>a&&a.cancel());shA=[];
+  if(o){s.hidden=false;s.inert=false;spd();$("shut").focus({preventScroll:true});return}
+  if(s.hidden)return;const a=mo(s.firstElementChild,[{translate:"0 0"},{translate:"0 105%"}],{duration:240,easing:"cubic-bezier(.5,0,.8,.4)",fill:"both"});if(!a){s.hidden=true;return}
+  s.inert=true;shA=[a,mo(s,[{backgroundColor:"#2a211e40"},{backgroundColor:"#2a211e00"}],{duration:240,fill:"both"})];const end=()=>{if(shA[0]!==a)return;s.hidden=true;s.inert=false;shA.forEach(a=>a&&a.cancel());shA=[]};a.onfinish=end;setTimeout(end,400)};
 $("shut").onclick=()=>sheet(0);
 $("sheet").onclick=e=>{if(e.target===$("sheet"))sheet(0)};
-$("prev").onclick=()=>{if(idx){idx--;render()}};
-$("next").onclick=()=>{idx++;if(idx>=qs.length)finish();else{render();scrollTo(0,0);const q=cur();if(set.auto&&ans[idx]===undefined&&!(q.ask&&heard===q.sk))playMain()}};      // 下一题自动播放（她要的）。就在点的那一下里播，iPhone 才肯出声；同一个故事的后几问不用重听
+$("prev").onclick=()=>{if(idx)turn(-1,()=>{idx--;render()})};
+$("next").onclick=()=>{idx++;if(idx>=qs.length)finish();else{turn(1,render);scrollTo(0,0);const q=cur();if(set.auto&&ans[idx]===undefined&&!(q.ask&&heard===q.sk))playMain()}};      // 下一题自动播放（她要的）。就在点的那一下里播，iPhone 才肯出声；同一个故事的后几问不用重听
 $("endPrev").onclick=()=>{idx=0;show("play");beat();render()};       // 从第一题开始回看
 $("exit").onclick=()=>{if(exam>=0){if(!ans.length)return home();const v=exam===4;$("askT").innerHTML=v?"先不测了吗？<small>还没做完，这次不会有报告</small>":"先不考了吗？<small>还没交卷，这次不会算分，下次要从头考</small>";$("no").textContent=v?"继续测":"继续考";$("ask").hidden=false;$("no").focus();return}$("no").textContent="继续练";if(qs.every((q,i)=>ans[i]!==undefined))finish();else if(ans.length){$("askT").innerHTML=`先休息一下吗？<small>答过的 ${ans.filter(a=>a!==undefined).length} 题已经记下来了</small>`;$("ask").hidden=false;$("no").focus()}else home()};
 $("no").onclick=()=>{$("ask").hidden=true;$("exit").focus()};
@@ -1251,6 +1283,7 @@ function voDraw(){const v=vo,q=v.L[v.i],two=q.w.length>1;$("vo").classList.remov
   $("voD").innerHTML=v.L.map((x,i)=>`<i class="${x.ok===undefined?"":x.ok?"y":"a"}${i===v.i?" c":""}"></i>`).join("");
   $("voW").innerHTML=two?q.w.map((w,j)=>`<button type="button" data-j="${j}" aria-pressed="${q.at===j}"><b>${w[0]}</b><small>${w[1]}</small>${v.type==="air"?PAPER(j):TONGUE(j)}<em>${v.type==="air"?(j?"气冲出来，纸会飘":"几乎没有气"):j?"舌尖翘起，往后一点":"舌尖放平，靠近牙齿"}</em></button>`).join(""):`<div class="one${q.w[0][0].length>2?" w3":""}"><b>${q.w[0][0]}</b><small>${q.w[0][1]}</small></div>`;
   $("voN").textContent=v.i===v.L.length-1?"练完了":"下一个";voBtn("");voSay();voChart()}
+const voIn=d=>row([$("voW"),$("voC"),$("voT")],[{opacity:0,translate:22*d+"px 0"},{opacity:1,translate:"0 0"}],{duration:280},35);
 const voCan=()=>WEB&&!vo.nomic;
 function voBtn(st){const q=vo.L[vo.i],h=$("voH"),r=$("voR"),m=$("voM"),busy=st==="rec"||st==="wait";vo.st=st;
   h.innerHTML=(st==="ex"?I.wave:I.play)+"听示范";h.className=st==="ex"?"on":"";h.disabled=busy;
@@ -1303,7 +1336,7 @@ async function voRec(){const v=vo,q=v.L[v.i],j=q.at;if(!WEB){open2();return}if(v
     if(m<.012)throw{name:"Quiet"};
     const k="me:"+v.i+"."+j,n=Math.floor(r.x.length*RT/r.sr),y=new Float32Array(n),g=.8/m;for(let i=0;i<n;i++){const t=i*r.sr/RT,a=Math.floor(t);y[i]=((r.x[a]||0)*(1-t+a)+(r.x[a+1]||0)*(t-a))*g}
     if(url[k]){safe(()=>URL.revokeObjectURL(url[k]));delete url[k]}RAW[k]=wavOf(y);
-    q.me=q.me||[];q.me[j]={k,tone:v.type==="tone"?VX.tone(y,RT):null,on:q.w.length>1?VX.onset(y,RT):null,ln:v.type==="word"?voLine(y,RT):null};voJudge(q,j);voBtn("");voDots();voSay();voChart(1);
+    q.me=q.me||[];q.me[j]={k,tone:v.type==="tone"?VX.tone(y,RT):null,on:q.w.length>1?VX.onset(y,RT):null,ln:v.type==="word"?voLine(y,RT):null};voJudge(q,j);voBtn("");voDots();voSay();mo($("voT").firstElementChild,[{opacity:0,scale:.9},{opacity:1,scale:1}],{duration:300,easing:SPR});voChart(1);
     if(q.w.length>1){document.querySelectorAll("#voW button").forEach((b,i)=>b.setAttribute("aria-pressed",i===q.at));voBtn("")}
   }catch(e){if(vo!==v)return;voBtn("");
     const n=e&&e.name;if(n==="Quiet")say2("没有听到声音。离手机近一点，再说一遍");
@@ -1330,8 +1363,8 @@ function voFin(){const v=vo,n=v.L.filter(q=>q.ok).length,m=v.L.filter(q=>q.me).l
   $("voA").innerHTML=document.querySelector("#end .sea").outerHTML.replace(/#sea\b/g,"#sev").replace(/id="sea"/g,'id="sev"').replace("pic sea","pic");$("vo").classList.add("fin");$("vo").classList.remove("has");$("voD").innerHTML="";$("voW").innerHTML=`<div class="one w3"><b>练完了</b></div>`;say2(!m?"听完示范了，下次开口试试":w?`跟着说了 ${m} 个词`:`${v.L.length} 个里面，${n} 个很像`);
   const b=$("voN");b.disabled=false;b.textContent="再来一轮";b.onclick=()=>{b.onclick=voNext;voGo(id)}}
 const voBack=()=>{$("voN").onclick=voNext;home();if(set.tab!==4){set.tab=4;drawSet()}drawVo()};
-function voNext(){if(!vo||vo.st==="rec"||vo.st==="wait")return;hush();if(vo.i>=vo.L.length-1)return voFin();vo.i++;voDraw();if(set.auto)voEx()}
-$("voP").innerHTML=I.back;$("voX").onclick=$("voE").onclick=voBack;$("voN").onclick=voNext;$("voP").onclick=()=>{if(vo&&vo.i&&vo.st!=="rec"&&vo.st!=="wait"){hush();vo.i--;voDraw()}};
+function voNext(){if(!vo||vo.st==="rec"||vo.st==="wait")return;hush();if(vo.i>=vo.L.length-1)return voFin();vo.i++;voDraw();voIn(1);if(set.auto)voEx()}
+$("voP").innerHTML=I.back;$("voX").onclick=$("voE").onclick=voBack;$("voN").onclick=voNext;$("voP").onclick=()=>{if(vo&&vo.i&&vo.st!=="rec"&&vo.st!=="wait"){hush();vo.i--;voDraw();voIn(-1)}};
 $("voH").onclick=()=>{if(vo&&vo.st!=="rec")voEx()};$("voR").onclick=()=>{if(vo)voRec()};
 $("voM").onclick=()=>{const v=vo,q=v&&v.L[v.i],m=q&&q.me&&q.me[q.at];if(!m)return;voBtn("mine");const f=()=>{if(vo===v&&v.st==="mine")voBtn("")};speak(m.k,f,f)};
 $("voW").onclick=e=>{const b=e.target.closest("button");if(!b||!vo||vo.st==="rec"||vo.st==="wait")return;vo.L[vo.i].at=+b.dataset.j;$("voW").querySelectorAll("button").forEach((x,i)=>x.setAttribute("aria-pressed",i===+b.dataset.j));voEx()};
@@ -1371,7 +1404,7 @@ $("lg").onsubmit=e=>{e.preventDefault();if($("nme").hidden)return;const n=$("nm"
     else{const old=set.inn?"@"+set.name:"";delete set.users[old];delete set.books[old];delete set.bests[old];delete set.tests[old];delete set.evU[old];delete set.vos[old];set.name=n;set.inn=true;bank();save()}}
   mine()};
 // 底部四个板块
-function tab(){$("start").dataset.tab=set.tab;scrollTo(0,0);hush();document.querySelectorAll(".w.on").forEach(b=>b.classList.remove("on"));hello();if(set.tab===4)drawVo()}
+function tab(){$("start").dataset.tab=set.tab;scrollTo(0,0);hush();document.querySelectorAll(".w.on").forEach(b=>b.classList.remove("on"));hello();if(set.tab===4)drawVo();cards()}
 $("evB").onclick=()=>{from=0;evs()[0]?report(evs()[0]):evStart()};$("ptB").onclick=()=>{from=0;pts()[0]?ptRep(pts()[0]):ptStart()};$("cfg").onclick=()=>sheet(1);
 $("rename").onclick=()=>{naming(1);step("login")};
 $("out").onclick=()=>{bank();save();naming(0);step("login")};
