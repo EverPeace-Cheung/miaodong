@@ -364,7 +364,7 @@ html.opening{overflow:hidden}
   <div class="f"><span>嘈杂声</span><div class="seg" data-k="noise"></div></div>
   <div class="sws">
     <label class="sw">图片文字<input type="checkbox" id="showW"></label>
-    <label class="sw">手动播放<input type="checkbox" id="manual"></label>
+    <label class="sw">下一题自动播放<input type="checkbox" id="auto"></label>
     <label class="sw">开场动画<input type="checkbox" id="intro"></label>
   </div>
   <button class="alt" id="test">试听</button>
@@ -412,7 +412,7 @@ const ICON={lv:["M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z","M0.40000000000000036 12
  "M4.800 12a2 2 0 0 1 2 2v5.500a2 2 0 0 1-4 0V14a2 2 0 0 1 2-2zM12 2.500a2 2 0 0 1 2 2v15a2 2 0 0 1-4 0v-15a2 2 0 0 1 2-2zM19.200 7.500a2 2 0 0 1 2 2v10a2 2 0 0 1-4 0v-10a2 2 0 0 1 2-2z",
  "M12 2.500a4.800 4.800 0 1 1 0 9.600a4.800 4.800 0 0 1 0-9.600zM12 13.700c4.700 0 8 2.300 8.600 5.700a1.800 1.800 0 0 1-1.800 2.100H5.200a1.800 1.800 0 0 1-1.800-2.100C4 16 7.300 13.700 12 13.700z"]};
 const NOISE=["M2 9l4-1.400 4 2.800 4-2.800 4 2.800 4-2.800 4 2.800 4-2.800 4 2.800 4-2.800 4 1.400","M2 9l4-3 4 6 4-6 4 6 4-6 4 6 4-6 4 6 4-6 4 3","M2 9l4-8 4 16 4-14 4 15 4-16 4 14 4-15 4 16 4-14 4 6"];
-const set={tab:0,lv:0,noise:0,speed:.45,showW:true,manual:true,intro:true,guest:false,inn:false,name:"",log:{},users:{},bk:{},books:{},best:{},bests:{},test:{},tests:{},tv:0,ev:{},evU:{},wear:"",asked:0,sq:{}};
+const set={tab:0,lv:0,noise:0,speed:.45,showW:true,auto:true,intro:true,guest:false,inn:false,name:"",log:{},users:{},bk:{},books:{},best:{},bests:{},test:{},tests:{},tv:0,ev:{},evU:{},wear:"",asked:0,sq:{}};
 try{const o=JSON.parse(localStorage.getItem("tingbian")||"{}");for(const k in set)if(typeof o[k]===typeof set[k])set[k]=o[k]}catch(e){}
 set.tab=0;for(const k in OPT)if(!OPT[k].some(o=>o[0]===set[k]))set[k]=OPT[k][0][0];
 // 语速：界面上的 1.0 是她听着正常的速度，等于朗读引擎的 0.45；存的还是引擎的速度
@@ -471,7 +471,7 @@ RU.onpointerdown=e=>{if(e.pointerType!=="mouse"||e.button)return;RU.setPointerCa
 RU.onpointermove=e=>{if(e.pointerType==="mouse")mv(e.clientX)};RU.onpointerup=e=>{if(e.pointerType==="mouse")up(e.clientX)};
 TK.onkeydown=e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(!d)return;e.preventDefault();glide(Math.round(pos)+d)};
 spdN();
-["showW","manual","intro"].forEach(k=>{$(k).checked=set[k];$(k).onchange=()=>{set[k]=$(k).checked;save();if(!$("play").hidden){if(k==="showW"&&$("opts").querySelector("button"))tiles();}}});
+["showW","auto","intro"].forEach(k=>{$(k).checked=set[k];$(k).onchange=()=>{set[k]=$(k).checked;save();if(!$("play").hidden){if(k==="showW"&&$("opts").querySelector("button"))tiles();}}});
 drawSet();
 
 // 练习记录：只存在这台手机的浏览器里。log = {"2026-12-23":[做了几题,答对几题,练了几秒]}（以前的记录没有第三个数）
@@ -741,7 +741,7 @@ function render(){
   const q=cur(),K=EX[q.id].kind;
   if(d){sayBtn("again");cap(after(q));tiles()}
   else if(q.ask&&heard===q.sk){sayBtn("again");cap(q.ask);tiles()}          // 故事已经听过了：直接回答，也可以再听一遍
-  else{sayBtn("play");cap(HINT[K]);tiles("wait");if(!set.manual){const at=idx;setTimeout(()=>{if(at===idx&&!$("play").hidden&&!$("say").disabled&&ans[idx]===undefined)playMain()},300)}}
+  else{sayBtn("play");cap(HINT[K]);tiles("wait");}
 }
 const nxT=()=>idx<qs.length-1?"下一题":exam===4?"看报告":exam>=0?"交卷":"看结果",hk=q=>q.sk||idx,spent=()=>exam>=0&&(PL[hk(cur())]||0)>1;   // 测评：每题（每个故事）最多听两遍
 const ask0=q=>q.ask||q.gap||"",after=q=>exam>=0?ask0(q):q.ask||q.p[q.pick][4]||"";                  // 答完才写出原话
@@ -1126,7 +1126,7 @@ const sheet=o=>{$("sheet").hidden=!o;if(o)spd();if(o)$("shut").focus({preventScr
 $("shut").onclick=()=>sheet(0);
 $("sheet").onclick=e=>{if(e.target===$("sheet"))sheet(0)};
 $("prev").onclick=()=>{if(idx){idx--;render()}};
-$("next").onclick=()=>{idx++;if(idx>=qs.length)finish();else{render();scrollTo(0,0)}};
+$("next").onclick=()=>{idx++;if(idx>=qs.length)finish();else{render();scrollTo(0,0);const q=cur();if(set.auto&&ans[idx]===undefined&&!(q.ask&&heard===q.sk))playMain()}};      // 下一题自动播放（她要的）。就在点的那一下里播，iPhone 才肯出声；同一个故事的后几问不用重听
 $("endPrev").onclick=()=>{idx=0;show("play");beat();render()};       // 从第一题开始回看
 $("exit").onclick=()=>{if(exam>=0){if(!ans.length)return home();const v=exam===4;$("askT").innerHTML=v?"先不测了吗？<small>还没做完，这次不会有报告</small>":"先不考了吗？<small>还没交卷，这次不会算分，下次要从头考</small>";$("no").textContent=v?"继续测":"继续考";$("ask").hidden=false;$("no").focus();return}$("no").textContent="继续练";if(qs.every((q,i)=>ans[i]!==undefined))finish();else if(ans.length){$("askT").innerHTML=`先休息一下吗？<small>答过的 ${ans.filter(a=>a!==undefined).length} 题已经记下来了</small>`;$("ask").hidden=false;$("no").focus()}else home()};
 $("no").onclick=()=>{$("ask").hidden=true;$("exit").focus()};
