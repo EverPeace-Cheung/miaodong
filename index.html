@@ -1335,32 +1335,32 @@ const HE=(()=>{const T={},DIR="hear/";let ready=null,S=null,TB=null,HD=null;
       const l=h.c.map((c,k)=>{let s=0;for(let i=0;i<h.D;i++)s+=x[i]*h.w[k*h.D+i];return s*h.s[k]+h.b[k]}),m=Math.max(...l),e=l.map(v=>Math.exp(v-m)),z=e.reduce((a,b)=>a+b);let t=0;const N={};h.c.forEach((c,k)=>{N[c]=Math.sqrt((e[k]/z+1e-4)*((G[K][c]||0)+1e-4));t+=N[c]});for(const c in N)N[c]/=t;G[K]=N})}
   return{load,score,ok:()=>!!S,has:s=>s in IX}})();
 
-// 嘴巴的动画：声母、韵母怎么发。脸朝左，侧面有颜色，看得到气（淡绿色）从气管上来、过声带、再从嘴巴或鼻子出去；左下角小窗是正面的嘴。全是自己画的（canvas），没有用别人的图。
+// 嘴巴的动画：声母、韵母怎么发。脸朝左，侧面有颜色，看得到气（淡绿色）从气管上来、过声带、再从嘴巴或鼻子出去；左下角小窗是正面的嘴。全是用代码自己画的（canvas），没有放别人的图片；侧面的比例和弧线是照她给的参考图（雀说语训）量的。
 // 舌头 12 个点：0 舌根 → 2 舌背后面 → 4 舌面 → 6 舌尖 → 7 舌尖下面，8–11 是舌头底，跟着下巴走
 const MO=(()=>{
  const U={
-  rest:[[153,134],[157,120],[148,97],[127,83],[104,79],[83,84],[62,97],[67,112]],
-  tip:[[153,134],[156,121],[146,99],[125,87],[102,82],[80,77],[63,77.500],[64,94]],
-  flat:[[153,134],[156,121],[146,99],[125,88],[102,86],[80,86],[59,90],[64,103]],
-  flats:[[153,134],[156,121],[146,99],[125,88],[102,86],[80,88],[62,95],[66,106]],
-  face:[[152,134],[151,119],[140,92],[118,71],[95,59],[76,68],[62,97],[67,110]],
-  facex:[[152,134],[151,119],[140,93],[118,75],[95,66.500],[77,75],[62,98],[67,110]],
-  curl:[[153,134],[157,121],[147,101],[126,92],[105,86],[88,75],[76,65.500],[69,83]],
-  curls:[[153,134],[157,121],[147,101],[126,93],[105,88],[89,80],[77,74],[70,89]],
-  back:[[154,134],[161,113],[152,79],[133,59.500],[110,72],[89,90],[69,103],[72,115]],
-  backh:[[154,134],[161,115],[152,86],[133,70],[110,79],[89,93],[69,104],[72,115]],
-  a:[[155,140],[162,130],[155,111],[135,102],[111,104],[89,111],[69,120],[75,133]],
-  o:[[155,137],[163,120],[154,92],[134,78],[111,83],[91,96],[73,110],[76,122]],
-  e:[[155,136],[161,118],[151,92],[130,79],[107,83],[87,94],[68,107],[72,118]],
-  i:[[152,134],[150,119],[139,93],[118,74],[95,67],[77,75],[62,99],[67,111]],
-  u:[[154,135],[162,114],[153,84],[134,70],[112,78],[91,93],[72,107],[75,118]],
-  eh:[[153,136],[156,122],[145,102],[123,89],[101,85],[82,92],[64,107],[69,119]],
-  er:[[153,136],[158,122],[147,102],[126,93],[107,88],[92,80],[80,75],[74,91]]};
- const T={};for(const k in U)T[k]=[...U[k],[79,127],[98,137.500],[120,141.500],[137,140.500]];
+  rest:[[153,122],[153,108],[142,92.500],[127,82.500],[106,80.500],[82,87],[59.500,101],[64.300,112]],
+  tip:[[153,122],[153,108],[142,94],[125,86],[104,83.500],[84,81],[66,82.500],[66.500,97]],
+  flat:[[153,122],[153,108],[142,94],[125,87],[104,84.500],[82,86],[59.500,93],[64,106]],
+  flats:[[153,122],[153,108],[142,94],[125,87],[104,85],[82,88.500],[61,98],[65.500,109]],
+  face:[[153,122],[151,108],[140,92],[120,74],[97,65.500],[79,71],[60.500,99.500],[64.800,111]],
+  facex:[[153,122],[151,108],[140,92],[120,78],[97,71.500],[79,78],[60.500,100.500],[65,111.500]],
+  curl:[[153,122],[153,109],[145,97],[126,91],[106,87],[88,78],[75,69],[69.500,87]],
+  curls:[[153,122],[153,109],[145,97],[126,92],[106,89],[89,82.500],[76,77],[70.500,92]],
+  back:[[153,122],[157,104],[149,81],[133,67],[111,75],[89,91],[66,103],[70,114]],
+  backh:[[153,122],[157,106],[149,87],[133,75.500],[111,82],[89,93],[66,103],[70,114]],
+  a:[[155,126],[159,115],[153,103],[135,95.500],[111,96.500],[88,104],[67,114],[71,126]],
+  o:[[154,124],[159,108],[153,90],[134,80],[112,85],[91,97],[69,108],[73,120]],
+  e:[[154,124],[157,106],[150,89],[130,80],[108,84],[87,94],[65,105],[70,117]],
+  i:[[153,122],[150,108],[139,92],[119,76],[97,71],[79,77],[61,101],[65,111.500]],
+  u:[[153,123],[158,104],[151,84],[134,73.500],[113,81],[92,94],[69,106],[73,118]],
+  eh:[[153,122],[153,109],[143,97],[123,87.500],[101,85],[82,91],[62,104],[68,116]],
+  er:[[153,122],[154,109],[145,98],[126,92],[107,88],[92,82],[79,77],[73.500,93]]};
+ const T={};for(const k in U)T[k]=[...U[k],[73,129.500],[94,136.500],[118,138],[139,133]];
  // t 舌头，j 嘴张多大（0–1），l 嘴唇开多少（0 闭紧），r 圆唇，s 嘴角往两边，v 鼻子通不通，a 口里的气，n 鼻子的气，h 喉咙振动，f 上牙碰下唇，k 碰到（堵住）的地方，c 提示
  const P=(t,j,l,x={})=>({t:T[t],j,l,r:0,s:0,v:0,a:0,n:0,h:0,f:0,k:0,...x});
- const TIP=[62,79],BACK=[133,62],FACE=[90,62],CURL=[76,67],TEETH=[58,90],LIP=[26,99],BITE=[47,98.500];
- const REST=P("rest",.06,.06,{v:.55});   // 不说话的时候用鼻子呼吸，软腭是松松垂着的
+ const TIP=[65.500,82],BACK=[133,67.500],FACE=[96,66],CURL=[74.500,69.500],TEETH=[58.500,92],LIP=[35,99],BITE=[53,97.500];
+ const REST=P("rest",.04,.04,{v:.9});   // 不说话的时候用鼻子呼吸，软腭是松松垂着的
  const V={
   a:P("a",1,1,{c:"嘴巴张大，舌头放低"}),o:P("o",.45,.55,{r:.85,c:"嘴唇收圆，舌头往后"}),e:P("e",.4,.55,{s:.3,c:"嘴巴半开，舌头往后，嘴唇不要圆"}),
   i:P("i",.1,.4,{s:1,c:"嘴角往两边，舌面抬高"}),u:P("u",.14,.26,{r:1,c:"嘴唇收得又小又圆，舌头往后"}),v:P("i",.12,.26,{r:1,c:"舌头放在 i 的位置，嘴唇收圆"}),
@@ -1400,7 +1400,7 @@ const MO=(()=>{
   return air({L,X:[...L,{...REST,c:"",t0:t,d:600}],len:t,key:key2,on:snd?60+snd.lead:0,snd:!!snd})}
  const mix=(a,b,k)=>typeof a==="number"?a+(b-a)*k:a.map((p,i)=>mix(p,b[i],k)),ease=x=>x<=0?0:x>=1?1:x*x*x*(x*(6*x-15)+10),lim=(x,a,b)=>x<a?a:x>b?b:x;
  // 气走的路：气管 → 声带 → 咽 → 嘴巴，或者拐到鼻子。数字是平时的位置，说话时跟着舌头变
- const TRUNK=[[196,272],[180,243],[166.500,215],[159,196],[157.500,178],[162,161],[167.500,142],[169.500,122]],OX=[167,157,141,122,104,86,70,54,40,20],OY=[104,88,76,70,68,72,82,97,99,99],NOZ=[[171,101],[171,80],[165,59],[150,43],[126,35],[100,33],[74,40],[52,52],[37,63],[28,71],[22,84]];
+ const TRUNK=[[163,232],[161,208],[160,188],[161.500,172],[166,156],[169.500,140],[172,126],[173.500,112]],OX=[171,160,144,126,106,88,72,56,38,18],OY=[95,83,75,74,74,75,84,97,99.500,100],NOZ=[[177.500,98],[176,84],[170,66],[156,50.500],[132,38],[104,33],[78,36],[54,43.500],[37,51],[28,58.500],[24,71]];
  const acc=p=>{const a=[0];for(let i=1;i<p.length;i++)a.push(a[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));return a},SO=acc([...TRUNK,...OX.map((x,i)=>[x,OY[i]])]),SN=acc([...TRUNK,...NOZ]),BR=SO[7],LO=SO[16],LN=SN[17];
  const place=p=>{let i=0;while(i<OX.length-2&&OX[i+1]>p[0])i++;return SO[8+i]+(SO[9+i]-SO[8+i])*lim((OX[i]-p[0])/(OX[i]-OX[i+1]),0,1)};
  // 先把整个字的气算好：什么时候从气管上来、被堵在哪里、放开以后冲多远。ph 是一共走了多远，fo、fn 是最前面走到哪里
@@ -1443,91 +1443,91 @@ const MO=(()=>{
  const SPR=new Map,spr=col=>{let c=SPR.get(col);if(!c){c=document.createElement("canvas");c.width=c.height=96;const x=c.getContext("2d"),A=col.length>7?parseInt(col.slice(7),16):255,h=k=>col.slice(0,7)+Math.round(A*k).toString(16).padStart(2,"0"),g=x.createRadialGradient(48,48,0,48,48,48);for(let i=0;i<=12;i++){const u=i/12;g.addColorStop(u,h((1-u*u)**2))}x.fillStyle=g;x.fillRect(0,0,96,96);SPR.set(col,c)}return c};
  const blob=(x,a,b,w,h,r,col)=>{const c=spr(col);if(!r){x.drawImage(c,a-w*1.150,b-h*1.150,w*2.300,h*2.300);return}x.save();x.translate(a,b);x.rotate(r);x.drawImage(c,-w*1.150,-h*1.150,w*2.300,h*2.300);x.restore()};
  // 里面一圈慢慢变深（或变亮）的边：很多层很淡的线叠起来，每层只差一点点，看不出一圈一圈
- const rim=(x,P,col,al,w,dx,dy,n=9)=>{x.save();x.clip(P);x.translate(dx,dy);x.lineJoin="round";x.strokeStyle=col+Math.round(al/n*255*1.600).toString(16).padStart(2,"0");for(let i=1;i<=n;i++){x.lineWidth=w*2*(i/n)**1.200;x.stroke(P)}x.restore()};
+ const rim=(x,P,col,al,w,dx,dy,n=9,E=P)=>{x.save();x.clip(P);x.translate(dx,dy);x.lineJoin="round";x.strokeStyle=col+Math.round(al/n*255*1.600).toString(16).padStart(2,"0");for(let i=1;i<=n;i++){x.lineWidth=w*2*(i/n)**1.200;x.stroke(E)}x.restore()};
  // 会动的部分：影子先画在一张四分之一大的小图上（线多也不费力），再放大贴回来，自然就是柔的
  let LOW=null;const shade=(x,P,L)=>{const m=x.getTransform(),W=Math.ceil(x.canvas.width/4),H=Math.ceil(x.canvas.height/4);if(!LOW)LOW=document.createElement("canvas");const y=LOW.getContext("2d");if(LOW.width!==W||LOW.height!==H){LOW.width=W;LOW.height=H}else{y.setTransform(1,0,0,1,0,0);y.clearRect(0,0,W,H)}
-  for(const[col,al,w,dx,dy,E=P]of L){y.setTransform(m.a/4,0,0,m.d/4,m.e/4+dx*m.a/4,m.f/4+dy*m.d/4);y.lineJoin=y.lineCap="round";y.strokeStyle=col+Math.round(al/16*255*1.700).toString(16).padStart(2,"0");for(let i=1;i<=16;i++){y.lineWidth=w*2*(i/16)**1.150;y.stroke(E)}}
+  for(const[col,al,w,dx,dy,E=P]of L){y.setTransform(m.a/4,0,0,m.d/4,m.e/4+dx*m.a/4,m.f/4+dy*m.d/4);y.lineJoin=y.lineCap="round";y.strokeStyle=col+Math.round(al/10*255*1.700).toString(16).padStart(2,"0");for(let i=1;i<=10;i++){y.lineWidth=w*2*(i/10)**1.150;y.stroke(E)}}
   x.save();x.clip(P);x.setTransform(1,0,0,1,0,0);x.drawImage(LOW,0,0,W*4,H*4);x.restore()};
- const SK=["#fdd6b9","#f9c09b","#f0a57b"];
- const PALP=[[57,87],[62,78],[72,69],[86,62.500],[104,59.500],[124,60.500],[150,69],[164,80]],yat=(p,x)=>{for(let i=0;i<p.length-1;i++){const a=p[i],b=p[i+1];if((x-a[0])*(x-b[0])<=0&&a[0]!==b[0])return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}return p[p.length-1][1]};
- // 鼻腔、咽、喉、气管是连着的一整条，顺着脖子慢慢往后弯，没有直角
- const WALL=[[165,46],[173,68],[177,94],[179,122],[181.500,150],[186.500,180],[194.500,210],[205.500,242],[219,280]],FRONT=[[181,280],[166.500,245],[155.500,215],[150,197],[147,184],[147,172],[149.500,160],[152,149]];
- const WAY=[[22.500,67.500],[23.500,58],[31,46],[44,33.500],[66,21.500],[96,14.500],[126,17],[149,28.500],...WALL,...FRONT,[151,122],[146,92],[140,66],[126,54],[104,52],[80,56],[62,66],[48,71.500],[32,72.500]];
- const CORD=[...FRONT.slice(0,3),[152,203.500],[153.500,199.500],[156.300,196.300],[152.500,192.500],[148.500,188],[146.800,181],[147,172],...FRONT.slice(6)],SEP=[[166,179],[166,187],[164.500,191.500],[160.800,194],[165,197.500],[169.800,204],[175,217],[186,243],[202,282]];
- const fx=y=>yat(FRONT.map(p=>[p[1],p[0]]),y),skin=(x,r)=>lg(x,8,40,Math.max(r,200)+6,80,SK[0],SK[1],"#f6b48c",SK[2]);
+ const SK=["#f9cbab","#f3b48e","#e79f77"];
+ const PALP=[[64.600,88],[65.500,82],[68,74.700],[73,69.800],[84,66],[109,66],[132,67.300],[149.500,71],[166,77]],yat=(p,x)=>{for(let i=0;i<p.length-1;i++){const a=p[i],b=p[i+1];if((x-a[0])*(x-b[0])<=0&&a[0]!==b[0])return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}return p[p.length-1][1]};
+ // 比例是照她给的侧面图量出来的（鼻尖到咽后壁 172，嘴唇到上颚 33）。鼻腔、咽、喉、气管是连着的一整条弧线，没有直角
+ const ROOF=[[18.200,52.300],[20,45.500],[28,38],[45.500,30],[64.600,24.300],[90,21.500],[115.800,24.600],[138.200,33],[157.400,43],[170.200,55.500],[178.200,70]],WALL=[[181.600,85],[184.600,106],[187.800,124],[192.600,145],[196.500,165],[199,187],[200.500,206],[202,230],[204,262]];
+ const FRONT=[[160,262],[153,228],[149,206],[146.800,196],[145.300,186.500],[145.600,177],[148.200,168.500],[154,159],[160,145],[163.600,127],[163.500,115]];
+ const WAY=[...ROOF,...WALL,...FRONT,[156,120],[136,112],[120,86],[108,62],[98,57],[78,56],[58,58.500],[45.500,59.500],[34,62],[24.600,61.500],[19.200,58.500]];
+ // 气管和后面食管中间隔着的一条
+ const SEPL=[[174.300,142],[174.900,147],[175.500,156],[176.200,171],[176.600,189],[177,206],[178.500,230],[180.500,262]],SEPR=[[188,262],[185.500,230],[183.800,206],[182.800,187],[181.300,168],[178.600,152],[176,142]];
+ const skin=(x,r)=>lg(x,8,40,Math.max(r,200)+6,70,"#f3ab87",SK[0],"#f0b890","#efc09c");
  // 下巴绕着耳朵前面的关节转，不是直直往下掉
  const HX=178,HY=52,turn=(p,a,k=1)=>{const c=Math.cos(a*k),s=Math.sin(a*k),X=p[0]-HX,Y=p[1]-HY;return[HX+X*c+Y*s,HY-X*s+Y*c]};
  // 不动的部分先画好存起来：头、鼻腔、喉咙、气管
  function base(x,top,bot,left,right){
-  x.fillStyle=lg(x,left,top,right,bot,"#ffffff","#fcfbff","#f5f6fd");x.fillRect(left-5,top-5,right-left+10,bot-top+10);
-  // 额头 → 鼻梁凹进去一点 → 顺着滑下来 → 圆圆的鼻头
-  const H=curve([[62,-150],[47,-104],[38,-70],[33.500,-42],[33,-20],[36.500,-5],[41,7],[40.500,17.500],[35.500,28],[28,38],[20,46.700],[12.700,54],[8.300,61],[10.500,67.500],[17.500,70.700],[24,70.900],[30,73],[40,76.500],[46,86]],0);H.lineTo(60,98);H.bezierCurveTo(80,132,120,140,140,160);H.bezierCurveTo(150,175,152,200,160,232);H.lineTo(176,bot+70);H.lineTo(right+90,bot+70);H.lineTo(right+90,top-60);H.lineTo(62,top-60);H.closePath();
-  x.fillStyle=skin(x,right);x.fill(H);rim(x,H,"#d9793f",.4,15,2.500,0,34);rim(x,H,"#fff3e8",.4,5,1,0,14);blob(x,21,56,13,12,.6,"#fff0e4b8");blob(x,13.500,66.500,8,5,.35,"#e58f6a48");blob(x,40,27,5,17,.6,"#fff3ea78");
-  // 喉咙后面的肌肉
-  const M=curve([[140,52],[124,34],[139,27.500],[152,32.500],[164,43],[174.500,60],[183,87],[188.500,120],[192,152],[198,184],[207.500,216],[220,250],[236,292],[204,292],[188,246],[174,190],[160,100],[142,50]],1);x.fillStyle=lg(x,150,0,212,20,"#c6463b","#de6a55","#ee967a");x.fill(M);rim(x,M,"#a5362c",.35,8,-1.500,0,18);
-  const W=curve(WAY,1);x.fillStyle=lg(x,30,50,150,200,"#8f2420","#9c2c26","#8c2320","#a93a32","#b9483e");x.fill(W);
-  x.save();x.clip(W);for(const[a,b,w,h,r]of[[102,30,42,5.500,-.04],[94,43,45,5.500,-.08]]){for(let i=5;i;i--){x.beginPath();x.ellipse(a,b+2,w+i,h+i,r,0,7);x.fillStyle="#4d0c0c14";x.fill()}x.beginPath();x.ellipse(a,b,w,h,r,0,7);x.fillStyle=lg(x,0,b-h,0,b+h,"#cf5f53","#b8453c","#a3352e");x.fill();blob(x,a-6,b-h*.5,w*.65,h*.4,r,"#f5a99870")}x.restore();
-  rim(x,W,"#4d0c0c",.5,10,0,2.500,24);
-  // 气管（前面）和食管（后面）中间隔着的肉，气管前壁一节一节的软骨
-  const S=curve([[169,175.500],[172.500,180],[177,196],[185,217],[196,243],[213,282],...SEP.slice().reverse()],1);x.fillStyle=lg(x,164,0,190,0,"#f0a08a","#e07b68","#cc5c4e");x.fill(S);rim(x,S,"#a53a30",.35,3.500,0,0,12);
-  x.save();x.clip(W);x.lineCap="round";for(let y=209;y<bot+20;y+=10){const a=fx(y);x.beginPath();x.moveTo(a+1,y);x.quadraticCurveTo(a+11,y+3.500,a+20,y-5);for(const[l,c]of[[4.500,"#ffcdbd14"],[2.800,"#ffcdbd1c"],[1.200,"#ffcdbd30"]]){x.lineWidth=l;x.strokeStyle=c;x.stroke()}}x.restore();
-  x.lineWidth=1.100;x.strokeStyle="#e98d7490";x.stroke(W)}
+  x.fillStyle=lg(x,left,top,right,bot,"#ffffff","#fdfcff","#f8f8fd");x.fillRect(left-5,top-5,right-left+10,bot-top+10);
+  // 鼻梁直直滑下来，圆圆的鼻头，再弯到人中
+  const NOSE=[[72,-160],[58,-112],[50,-78],[47,-52],[48.500,-32],[49,-16],[43.500,-1],[35,11],[26.500,21.500],[18.500,32],[11.800,42.500],[8.100,50.500],[9,56.500],[14,61],[20,64],[25,65.700]],H=curve([...NOSE,[32,67.500],[46,74],[52,90]],0);H.lineTo(90,120);H.lineTo(150,150);H.lineTo(158,bot+70);H.lineTo(right+90,bot+70);H.lineTo(right+90,top-60);H.lineTo(72,top-60);H.closePath();
+  x.fillStyle=skin(x,right);x.fill(H);rim(x,H,"#c9764a",.42,11,1.500,0,30,curve(NOSE,0));blob(x,22,45,12,13,.6,"#ffdcc680");blob(x,40,14,6,20,.65,"#ffe0cb60");
+  const W=curve(WAY,1);x.fillStyle=lg(x,70,18,196,214,"#82291f","#7c261d","#8a2e22","#a9432f","#bb513a","#c65f46");x.fill(W);rim(x,W,"#4a0f0a",.42,9,0,2,26);
+  x.save();x.clip(W);blob(x,26,60.500,9,3.500,.1,"#300804d0");blob(x,120,48,60,10,.12,"#a8483a50");
+  // 顶上和后壁里面一圈浅浅的黏膜
+  const E=curve([...ROOF.slice(2),...WALL],0),eg=x.createLinearGradient(60,0,150,0);eg.addColorStop(0,"#dd876c00");eg.addColorStop(1,"#dd876c1e");x.lineCap="round";x.strokeStyle=eg;for(let l=10;l>.8;l-=.9){x.lineWidth=l;x.stroke(E)}x.restore();
+  x.lineWidth=1;x.strokeStyle="#a4563f90";x.stroke(W);
+  const S=curve([...SEPL,...SEPR],1);x.save();x.clip(W);x.fillStyle=lg(x,166,0,184,0,"#dd7f70","#d6705f","#bf5744");x.fill(S);rim(x,S,"#a53a2c",.25,2.500,0,0,8);x.restore()}
  const back=new Map;
  function side(x,q,top,bot,left,right){const A=q.j*.135,t=q.t1||0,cl=1-Math.min(1,q.l/.3),out=q.r*6.500,wv=n=>Math.sin(t/680+n)*.35;
-  const jaw=(p,k=1)=>turn(p,A,k),jt=jaw([52,103]),dj=jt[1]-103;
+  const jaw=(p,k=1)=>turn(p,A,k),jt=jaw([55,103]),dj=jt[1]-103;
   // 嘴唇：下嘴唇跟着下巴走，闭嘴的时候自己抬上来碰到上嘴唇
-  const ux=24.500-out+q.s*1.500,uy=98.500-q.l*3-q.f*3,lo=jaw([28.500,101]),lx=lo[0]-out*.95+q.s*1.500+q.f*13,ly=mix(lo[1]+q.l*5.500,99.200,Math.max(cl,q.f)),my=(uy+ly)/2+1;
+  const ux=26.600-out*.9+q.s*1.200,uy=98.800-q.l*3.200-q.f*2.200,lo=jaw([31,99.500]),lx=lo[0]-out*.85+q.s*1.200+q.f*13,ly=mix(lo[1]+q.l*4.500,99-q.f*2.200,Math.max(cl,q.f)),my=(uy+ly)/2+.5;
   const tg=q.t.map((p,i)=>i>7?jaw(p,[1,.8,.5,.25][i-8]):[p[0],p[1]+(i>1&&i<6?wv(i*.7):0)]);
-  // 嘴里面（牙齿后面）是深色的
-  const cb=jaw([47,115]),cav=curve([[ux+8,uy-2],[44,90],[52,84],[60,76],[84,60],[112,56],[146,58],[164,70],[172,92],[172,122],[164,146],[150,152],[126,152],[96,146],[74,136+dj*.8],[58,124+dj],[cb[0]+1,cb[1]+5],jaw([38,117]),[lx+6,ly+7],[lx+8,ly+2],[mix(ux+8,lx+8,.5)+Math.min(7,(ly-uy)*.3),my]],1);
-  x.fillStyle=lg(x,42,96,174,120,"#5a1413","#651715","#7c211d","#9a302a");x.fill(cav);
-  // 张嘴的时候，外面的光照进来一点，嘴边不会一刀切
-  {const o=lim((q.l-.05)/.3,0,1)*(1-q.f);if(o>.01){const a=ly-uy+3,b=ux-lx,h=Math.hypot(a,b),X=(ux+lx)/2+6,Y=(uy+ly)/2,g=x.createLinearGradient(X,Y,X+a/h*18,Y+b/h*18);[[0,1],[.2,.8],[.5,.35],[.75,.1],[1,0]].forEach(([k,v])=>g.addColorStop(k,"rgba(252,251,255,"+(v*o).toFixed(3)+")"));x.fillStyle=g;x.fill(cav)}}
+  // 软腭：说话时往后上方抬，碰到喉咙后壁；鼻音和不说话的时候垂下来
+  const v=q.v,vm=(a,b)=>[mix(a[0],b[0],v),mix(a[1],b[1],v)];
+  // 嘴里面：上颚底下最深，往喉咙慢慢变浅，和后面连成一片
+  const cav=curve([[ux+10,uy-1],[43.500,94],[46,87],[54,77],[62,64],[84,59],[112,59],[132,61.500],vm([148,64],[147,67]),vm([164,69],[159,75]),vm([181,79],[164,84]),[183,102],[179,113],[170,120],[160,124],[148,130],[118,130],[94,130],[76,128+dj*.8],jaw([60,131]),jaw([49,122]),jaw([44,112]),[lx+8,ly+6],[lx+9,ly+2]],1);
+  {const g=x.createLinearGradient(42,0,182,0);[[0,"#551510"],[.25,"#4a110c"],[.6,"#4d120d"],[.74,"#5f1c15f0"],[.84,"#7c2b1f90"],[.93,"#96372700"],[1,"#a03c2a00"]].forEach(a=>g.addColorStop(...a));x.fillStyle=g;x.fill(cav)}
+  {const o=lim((q.l-.05)/.3,0,1)*(1-q.f);if(o>.01){const a=ly-uy+3,b=(ux-lx),h=Math.hypot(a,b),X=(ux+lx)/2+8,Y=(uy+ly)/2,g=x.createLinearGradient(X,Y,X+a/h*14,Y+b/h*14);[[0,1],[.2,.75],[.5,.3],[.75,.08],[1,0]].forEach(([k,w])=>g.addColorStop(k,"rgba(253,252,255,"+(w*o).toFixed(3)+")"));x.fillStyle=g;x.fill(cav)}}
+  // 里面一排上牙，往里慢慢隐到暗处
+  {const D=curve([[56,87],[57,96],[62,95],[68,91.500],[76,87],[66,85]],1);x.fillStyle=lg(x,55,0,77,0,"#e4e4e6","#b9b3b3c0","#7a4a4600");x.fill(D)}
   // 气的位置：跟着舌头和上颚中间的空隙走
-  const tp=tg.slice(1,7).reverse(),gap=X=>{const p=yat(PALP,X),g=Math.max(p+1.500,yat(tp,X));return[p+(g-p)*.5,Math.min(22,(g-p)*.5)]};
-  tg[7][1]=Math.min(tg[7][1],tg[8][1]-6);const oral=TRUNK.map(p=>[p[0],p[1],10]);{const r2=tg[2],k=Math.max(0,r2[0]-148)*.5;oral.push([168+k*.5,104,9],[160,88,9]);for(const X of[140,122,104,86,70]){const[g,w]=gap(X);oral.push([X,g+(X===140?4:0),Math.max(4,w+3)])}oral.push([55,mix(gap(62)[0],my,.55),7],[40,my,Math.max(2.500,(ly-uy)*.42)],[20,my,Math.max(3,(ly-uy)*.42)])}
-  const nas=[...TRUNK,...NOZ].map((p,i)=>[p[0],p[1],i<8?10:i<11?8:i<16?11:i<17?7:4]);
+  const tp=tg.slice(1,7).reverse(),gap=X=>{const p=yat(PALP,X),g=Math.max(p+1.500,yat(tp,X));return[p+(g-p)*.5,Math.min(20,(g-p)*.5)]};
+  const oral=TRUNK.map((p,i)=>[p[0],p[1],i<2?16:i<4?15:12]);{const k=Math.max(0,tg[2][0]-146)*.4;oral.push([171+k*.4,96,13],[161+k,84,13]);for(const X of[144,126,106,88,72]){const[g,w]=gap(X);oral.push([X,g,w+6])}oral.push([56,mix(gap(66)[0],my,.6),Math.max(8,(ly-uy)*.6)],[38,my,Math.max(2.500,(ly-uy)*.6)],[18,my,Math.max(3,(ly-uy)*.45)])}
+  const nas=[...TRUNK,...NOZ].map((p,i)=>[p[0],p[1],i<8?10:i<10?9:i<14?14:i<16?12:i<17?7:4]);
   const on=(P,S,s)=>{const L=S.length-1;if(s>=S[L]){const a=P[L-1],b=P[L],k=s-S[L],h=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return[b[0]+(b[0]-a[0])/h*k,b[1]+(b[1]-a[1])/h*k,b[2]]}let i=0;while(i<L-1&&S[i+1]<s)i++;const u=lim((s-S[i])/(S[i+1]-S[i]),0,1),a=P[Math.max(0,i-1)],b=P[i],c=P[i+1],e=P[Math.min(L,i+2)],f=n=>.5*(2*b[n]+(c[n]-a[n])*u+(2*a[n]-5*b[n]+4*c[n]-e[n])*u*u+(3*b[n]-a[n]-3*c[n]+e[n])*u*u*u);return[f(0),f(1),b[2]+(c[2]-b[2])*u]};
   const G=6.500,m0=q.ph%G,id=Math.floor(q.ph/G),mint=spr("#66dcac"),wavy=n=>.8+.2*Math.sin((id-n)*.52);
   const puff=(P,S,from,F,al,end,far,wide)=>{for(let n=0;;n++){const s=m0+n*G;if(s>F||s>end+far)break;if(s<from)continue;const p=on(P,S,s),o=Math.max(0,s-end),k=Math.min(1,(F-s)/26)*(1-o/far)**1.300,r=(o?p[2]*1.300+3:p[2]*1.750+3)+o*wide;x.globalAlpha=al*k*wavy(n);x.drawImage(mint,p[0]-r,p[1]-r+(o?o*.03:0),r*2,r*2)}x.globalAlpha=1};
   const aT=Math.max(q.ao,q.an)*(.44+.12*q.pr);
-  if(aT>.004){x.save();WPATH=WPATH||[curve(WAY,1),curve([[157,74],[172,83],[177.500,100],WALL[3],WALL[4],[185,172],[184.500,188],[180,196],[175.500,189],[172,179],[168.500,175.500],...SEP,...CORD,[151,130],[153,108]],1)];const C=new Path2D(WPATH[1]);C.addPath(cav);C.addPath(curve([[ux+10,uy-1],[ux-14,uy-1],[lx-14,ly+2],[lx+10,ly+3]],1));x.clip(C);puff(oral,SO,0,Math.min(Math.max(q.fo,q.fn),BR),aT,BR,1,0);if(q.ao>.01)puff(oral,SO,BR,Math.min(q.fo,LO),q.ao*(.42+.12*q.pr),LO,1,0);x.restore();if(q.an>.01){x.save();x.clip(WPATH[0]);puff(nas,SN,BR,Math.min(q.fn,SN[16]+8),q.an*.46,LN,1,0);x.restore()}
+  if(aT>.004){x.save();WPATH=WPATH||[curve(WAY,1),curve([[160,78],[176,80],[181.500,90],[182,104],[181,118],[179.300,132],[177.500,146],[176.600,160],...SEPL.slice(3),...FRONT,[158,98]],1)];const C=new Path2D(WPATH[1]);C.addPath(cav);C.addPath(curve([[ux-12,uy-1],[ux+18,uy-2],[lx+18,ly+4],[lx-12,ly+2]],1));x.clip(C);puff(oral,SO,0,Math.min(Math.max(q.fo,q.fn),BR),aT,BR,1,0);if(q.ao>.01)puff(oral,SO,BR,Math.min(q.fo,LO),q.ao*(.42+.12*q.pr),LO,1,0);x.restore();if(q.an>.01){x.save();x.clip(WPATH[0]);puff(nas,SN,BR,Math.min(q.fn,SN[16]+8),q.an*.46,LN,1,0);x.restore()}
    if(q.ao>.01&&q.fo>LO-14)puff(oral,SO,LO-14,q.fo,q.ao*.36,LO,q.far,.2);if(q.an>.01&&q.fn>SN[16])puff(nas,SN,SN[16]+2,q.fn,q.an*.42,LN,36,.2)}
-  // 牙：下牙先画，牙龈再盖上来，看起来是从肉里长出来的
-  const tooth=(P,a,b)=>{x.fillStyle="#2a080826";x.save();x.translate(.8,.5);x.fill(P);x.restore();x.fillStyle=lg(x,a,0,b,0,"#fffdf7","#fbf3e8","#e3d5c8");x.fill(P)};
-  tooth(curve([[50,117],[49.300,108],[50.800,102.600],[52.800,101.600],[55,105],[57.500,111],[59,118]].map(p=>jaw(p)),1),jt[0]-3,jt[0]+6);
-  // 嘴唇里面 → 牙龈 → 舌头下面，是连着的一条边；外面是下巴和脖子
-  const IN=[[lx+4.500,ly-.500],[lx+10.500,ly+2.200],jaw([44,109.500]),jaw([48.500,110]),jaw([53,111.500]),jaw([58.500,111.500]),jaw([64,117]),jaw([74,121]),jaw([92,119],.75),jaw([114,118],.4),jaw([136,122],.15),[149.500,135]];
-  const OUT=[[lx-2.800,ly+3.500],[lx-3.200,ly+10],mixp([lx+.500,ly+16.500],jaw([31,118]),.5),jaw([33,125.500]),jaw([29.500,136.500]),jaw([31.500,151]),jaw([43,163.500]),jaw([62,169]),jaw([85,168.500],.86),jaw([106,171.500],.62),jaw([123,180],.36),jaw([136,194],.15),[147,213],[158,238],[178,288]];
-  const J=curve([...OUT,...CORD,...IN.slice().reverse()],1),pin=curve([...IN,...CORD.slice().reverse()],0),pout=curve(OUT,0),FL=curve([tg[7],tg[8],tg[9],tg[10],tg[11],tg[0]],0);
-  x.fillStyle=skin(x,right);x.fill(J);x.save();x.clip(J);blob(x,112,138+dj*.4,56,24,.08,"#e2604fb8");blob(x,146,152,16,30,-.1,"#e2604f90");blob(x,...jaw([56,121]),9,15,-.5,"#e2604fa0");x.restore();
-  shade(x,J,[["#c9602f",.42,14,-.5,-3.500,pout],["#fff3e8",.4,4.500,1.500,1,pout],["#d4513f",.95,5.500,0,0,pin],["#ffb7a6",.55,1.600,0,.8,pin],["#dc5248",.8,17,0,0,FL]]);
-  // 气管前壁的软骨，埋在肉里
-  for(let y=209;y<bot+10;y+=10){const a=fx(y);blob(x,a-3.200,y+1,2.900,5.200,-.42,"#ffe0d0f0")}
-  // 舌头：上面清楚，下面慢慢融进嘴巴底部的肌肉里
-  const Tg=curve(tg,1),D=curve(tg.slice(0,8),0),mx=(tg[3][0]+tg[4][0])/2,mY=(tg[3][1]+tg[4][1])/2,bY=145+dj*.45,an=Math.atan2(tg[2][1]-tg[5][1],tg[2][0]-tg[5][0]);
-  x.save();x.clip(cav);x.translate(0,-.500);x.lineCap="round";x.strokeStyle="#3a080814";for(const l of[9,7,5.500,4,2.500]){x.lineWidth=l;x.stroke(D)}x.restore();
-  {const g=x.createLinearGradient(mx,mY,mx+3,bY);[[0,"#f0756b"],[.3,"#e85f57"],[.58,"#db4d47"],[.74,"#d84f47e0"],[.88,"#dc5d5080"],[1,"#e2705f00"]].forEach(a=>g.addColorStop(...a));x.fillStyle=g;x.fill(Tg)}
-  shade(x,Tg,[["#ffc9bd",.6,5.500,.3,1.500,D]]);
-  x.save();x.clip(Tg);blob(x,mx+10,mix(mY,bY,.56),46,13,.05,"#b52c2c58");blob(x,mx-2,mY+11,34,8,an,"#ffd0c678");blob(x,tg[5][0]+6,tg[5][1]+9,12,5,an-.2,"#ffe0d888");blob(x,tg[2][0]-6,tg[2][1]+20,8,16,.25,"#ff9a8e50");for(const[a,b,r]of[[-9,20,2],[-6.500,27,1.600],[-10.500,14,1.300]])blob(x,tg[2][0]+a+4,tg[2][1]+b,r,r*1.900,.35,"#ffffffc0");x.restore();
-  // 会厌：从舌根后面长出来的一片小叶子
-  const eb=(tg[1][0]-157)*.55,Ep=curve([[145,178],[147.500,164],[151.500+eb*.3,150],[156.500+eb*.8,137],[161+eb,128.500],[163.800+eb,130.500],[162.500+eb*.8,142],[159+eb*.4,155],[154.500,168],[149.500,181]],1),eg=x.createLinearGradient(147,176,163,132);[[0,"#e2604f00"],[.22,"#e2604fd0"],[.4,"#e67262"],[.75,"#f0927f"],[1,"#f8b3a2"]].forEach(a=>eg.addColorStop(...a));x.fillStyle=eg;x.fill(Ep);
-  x.save();x.clip(Ep);blob(x,160+eb*.8,140,2,10,.42,"#ffe0d6a0");x.restore();
-  // 牙龈 → 上颚 → 软腭：说话时往后上方抬起来，和喉咙后壁接成一个圆拱；鼻音和不说话时放下来
-  const v=q.v,vm=(a,b)=>[mix(a[0],b[0],v),mix(a[1],b[1],v)],R=curve([[47.500,87.500],[46,81],[50,73],[61,65],[80,56],[104,51.500],[126,52.500],vm([147,55],[147,57.500]),vm([163,64.500],[161.500,76]),vm([174,81],[164,99.500]),vm([172.500,87.500],[160,101.500]),vm([161.500,78],[153.500,85]),vm([147,67.500],[142,70]),[124,60.500],[104,59.500],[86,62.500],[72,69],[62,78],[57.500,86],[52.500,89.500]],1);
-  x.save();x.clip(cav);x.translate(0,1.500);x.strokeStyle="#3a080812";for(const l of[10,8,6,4,2.500]){x.lineWidth=l;x.stroke(R)}x.restore();
-  // 上嘴唇：和脸是同一块皮肤
-  const Lp=curve([[25,70.600],[28.800,72.800],[30.300,77.500],[29.800,82.500],[mix(ux+3,30,.4),uy-11.500],[ux-1.400,uy-6.500],[ux-1.400,uy-1.200],[ux+4.500,uy+1.700],[ux+13,uy+.400],[47,Math.min(uy-3,95)],[56,86],[60,74],[46,70.500],[34,71]],1);x.fillStyle=skin(x,right);x.fill(Lp);x.save();x.clip(Lp);blob(x,41,70.500,17,4.500,0,"#dc6a55d0");blob(x,29,77,3.500,8,0,"#d9793f48");x.restore();
-  x.save();x.clip(Lp);blob(x,ux+7,uy-1.500,18,10.500,.18,"#d9564ce0");blob(x,ux+7,uy-1,13,7.500,.18,"#d9564c80");blob(x,ux+3,uy-5,4.500,2,-.8,"#ffded4d8");blob(x,48,84,9,14,.3,"#d9564cb0");x.restore();
-  // 上门牙，再盖上牙龈和上颚
-  tooth(curve([[48,82],[46.200,91],[47,98.500],[49,101.400],[51.500,99],[55,91],[58,82]],1),45,57);
-  {const g=x.createLinearGradient(44,72,176,84);[[0,"#e58a75"],[.08,"#dc6558"],[.2,"#d0504a"],[.6,"#d25650"],[.85,"#e4796c"],[1,"#f09a89"]].forEach(a=>g.addColorStop(...a));x.fillStyle=g;x.fill(R)}shade(x,R,[["#8d1f20",.36,5,0,-2],["#ffd0c2",.45,3.200,0,1.300]]);
-  x.save();x.translate(54.500,77);x.rotate(.55);blob(x,0,0,4,9,0,"#ffe6d098");x.restore();
-  // 下嘴唇的颜色慢慢晕开
-  x.save();x.clip(J);blob(x,lx+5.500,ly+4,17.500,11.500,-.1,"#d9564ce0");blob(x,lx+5.500,ly+4,12.500,8.500,-.1,"#d9564c80");blob(x,lx,ly+5.500,2.600,4.600,.25,"#ffe2d6e0");x.restore();
-  // 声带：两片小小的褶，平时一条平平的线，发声的时候振动
-  blob(x,153.500,196,3.600,2.400,.2,"#ffe6dcf0");blob(x,163.800,194,3.600,2.400,-.1,"#ffe6dcf0");
-  x.save();x.lineCap="round";x.beginPath();for(let i=0;i<=44;i++){const X=151.500+i*.33,Y=196.400-i*.055+Math.sin(i*.45-t/52)*2.600*q.h*Math.sin(i/44*Math.PI)**.8;i?x.lineTo(X,Y):x.moveTo(X,Y)}x.lineWidth=1.400+.6*q.h;x.strokeStyle="#fff";x.globalAlpha=.7+.3*q.h;x.stroke();x.restore();
+  const tooth=(P,a,b)=>{x.fillStyle="#2a080830";x.save();x.translate(.7,.4);x.fill(P);x.restore();x.fillStyle=lg(x,a,0,b,0,"#ffffff","#f6f3f1","#d3cecd");x.fill(P)};
+  // 牙床：外面一层牙龈，里面是骨头
+  const gum=(P,B,a,b,c,d)=>{x.fillStyle=lg(x,a,b,c,d,"#c4574a","#b0463c","#a43c34");x.fill(P);x.fillStyle=lg(x,a,b,c,d,"#eab498","#dfa084","#d08a70");x.fill(B);rim(x,B,"#a85a44",.3,1.800,0,0,3)};
+  // 下巴这一整块：下嘴唇 → 下巴 → 脖子，里面是嘴巴底、会厌、喉咙前壁，一条边连到底
+  const eb=lim(tg[1][0]-153,-3,8)*.55,TOP=[[152.500,122],[157.500,113.500],[161+eb,108.500],[163.600+eb*.6,111.500]];
+  const IN=[[lx+6,ly],[lx+10.500,ly+.400],[lx+14.500,ly+3],mixp([lx+16,ly+9],jaw([48,108.500]),.6),jaw([50.500,114.500]),jaw([56,122]),jaw([64,126]),jaw([76,127]),jaw([94,127],.8),jaw([118,127],.5),jaw([139,126],.2)];
+  const OUT=[[lx+2,ly+1.800],[lx,ly+5.500],[lx+.100,ly+9.500],mixp([lx+3,ly+14.500],jaw([33.800,113.800]),.5),jaw([39,119.700]),jaw([41.500,126.500]),jaw([40.300,135]),jaw([39.800,144]),jaw([42.600,153.500]),jaw([51,161]),jaw([64.500,165.300]),jaw([80,166.200],.95),jaw([97,165.300],.8),jaw([110,165.600],.6),jaw([120,168.800],.4),jaw([128.800,175.500],.2),[135.200,185.500],[140,196],[144.500,207],[151,228],[158,262]];
+  const FW=FRONT.slice(0,10),J=curve([...OUT,...FW,...TOP.slice().reverse(),...IN.slice().reverse()],1),pin=curve([...TOP,...FW.slice().reverse()],0),pout=curve(OUT,0),pl=curve(IN.slice(0,7),0);
+  x.fillStyle=lg(x,40,100,150,190,SK[0],SK[1],"#efb088",SK[2]);x.fill(J);
+  shade(x,J,[["#b8643a",.55,10,-.5,-2.500,pout],["#fff0e4",.3,4,2,0,pout],["#a8352a",.9,2.600,0,0,pin],["#a8352a",.6,1.600,0,0,pl]]);
+  x.save();x.clip(J);blob(x,...jaw([66,144]),26,13,.1,"#ffe0c870");blob(x,lx+6,ly+7,12,8.500,0,"#d2604890");blob(x,lx+2.500,ly+5.500,2.200,3.600,.2,"#ffe6dab0");x.restore();
+  gum(curve([[52,111],[56,109.500],[60.500,110.500],[65.500,117.500],[71.500,128],[72,132],[66,131],[58,124.500],[53,117.500]].map(p=>jaw(p)),1),curve([[55,112],[59,111.500],[63.500,117.500],[69,127],[69,129.500],[64.500,127.500],[58,121]].map(p=>jaw(p)),1),...jaw([53,112]),...jaw([70,128]));
+  tooth(curve([[53.800,112.500],[52.300,106],[52.600,101.200],[54.600,100.300],[57,103],[59,108],[60,112],[57,113.500]].map(p=>jaw(p)),1),jt[0]-3,jt[0]+5);
+  // 舌头：圆圆的一整颗，舌尖薄、中间鼓、后面顺着喉咙弯下去
+  const Tg=curve(tg,1),D=curve(tg.slice(0,8),0),mx=(tg[3][0]+tg[4][0])/2,mY=(tg[3][1]+tg[4][1])/2,an=Math.atan2(tg[2][1]-tg[5][1],tg[2][0]-tg[5][0]);
+  // 舌头和上颚落在嘴里的影子
+  const R=curve([[44.500,82],[45.800,69],[51.500,58.800],[61.400,52.500],[75.800,50.300],[99.800,52.200],[128.600,56.500],vm([146,59.500],[145,63]),vm([163,61.500],[160,70]),vm([176.500,67],[165.500,76]),vm([181.500,75],[166.300,81.500]),vm([179,81],[163.200,85.600]),vm([172,79],[159.800,81.500]),vm([163,74.300],[156.800,76]),vm([149.500,70.200],[149,71.300]),[131.800,67.300],[109.400,66],[84,66],[73,69.800],[67.800,74.700],[65.500,82],[63.500,88.500],[57,91],[50,90.500],[46,88]],1);
+  shade(x,cav,[["#2a0404",.42,7,0,0,D],["#2a0404",.42,7,0,1.500,curve([vm([149.500,70.200],[149,71.300]),[131.800,67.300],[109.400,66],[84,66],[73,69.800],[67.800,74.700],[65.500,82]],0)]]);
+  x.fillStyle=lg(x,mx-14,mY,mx+8,mY+58,"#e2594b","#d94c3f","#cf4236","#c33a30");x.fill(Tg);
+  shade(x,Tg,[["#7d1712",.5,9,0,-1.500],["#ffb3a4",.4,4.500,.3,1.500,D]]);
+  {const b2=tg[2],b1=tg[1],X=mix(b2[0],b1[0],.4),Y=mix(b2[1],b1[1],.4);x.save();x.clip(Tg);blob(x,X-22,Y+13,30,17,.35,"#f2a59890");blob(x,X-12,Y+17,16,10,.5,"#f6b8ac70");blob(x,mx-8,mY+12,32,8,an,"#f58a7a70");for(const[a,b,r]of[[-20,9,1.500],[-13.500,13.500,1.100],[-8.500,17.500,1.300],[-4.500,21.500,1]])blob(x,X+a,Y+b,r*1.300,r,.7,"#ffffffd8");x.restore()}
+  // 上嘴唇：和鼻子底下是同一块皮肤
+  const Lp=curve([[21,62.800],[26,66],[29.200,69.700],[30.300,74.800],[mix(ux+2.900,30,.4),uy-19],[ux+.300,uy-13],[ux-.100,uy-8.500],[ux+2,uy-3.900],[ux+6.500,uy-.900],[ux+12,uy+.200],[ux+17,uy+.100],[46.300,Math.min(uy-3,95)],[46.500,86],[47.500,76],[49.500,67],[42,63.500],[31,62.500]],1);x.fillStyle=skin(x,right);x.save();x.beginPath();x.moveTo(21,64.200);x.lineTo(30,62.800);x.lineTo(60,60.500);x.lineTo(60,120);x.lineTo(-20,120);x.lineTo(-20,64.200);x.clip();x.fill(Lp);x.restore();
+  shade(x,Lp,[["#c0693f",.42,5,.5,-1,curve([[26,66],[29.200,69.700],[30.300,74.800],[mix(ux+2.900,30,.4),uy-19],[ux+.300,uy-13],[ux-.100,uy-8.500],[ux+2,uy-3.900],[ux+6.500,uy-.900],[ux+12,uy+.200]],0)]]);x.save();x.clip(Lp);blob(x,46.500,80,4,20,0,"#b8503ea0");blob(x,ux+7,uy-6.500,12,8.500,.1,"#d2604888");blob(x,ux+3,uy-8,2.200,3.600,-.25,"#ffe6dab0");blob(x,36,75,4,8,0,"#ffe0cc60");x.restore();
+  // 上门牙、上牙床
+  tooth(curve([[50,88],[50,93],[51.800,97.300],[54.500,98.200],[57.200,96],[59,91],[59.500,87]],1),49,59);
+  // 上颚：前面一层牙龈，后面是薄薄软软的软腭
+  {const g=x.createLinearGradient(44,0,182,0);[[0,"#cf6254"],[.1,"#b94f45"],[.25,"#a9443c"],[.58,"#ad4a41"],[.72,"#c96b5e"],[.86,"#e98c7c"],[1,"#f39a89"]].forEach(a=>g.addColorStop(...a));x.fillStyle=g;x.fill(R)}
+  shade(x,R,[["#7a1c16",.4,3.500,0,-1.200],["#f0a08e",.5,3,0,1.300]]);
+  {const B=curve([[64,60],[66.200,63.500],[62.500,70.500],[59,78],[58.500,87],[54,89.500],[49.800,87.500],[50,78],[54,68.500],[59.500,61.500]],1);x.fillStyle=lg(x,49,88,66,60,"#e9b196","#dfa186","#c98570");x.fill(B);rim(x,B,"#a85a44",.3,1.800,0,0,3)}
+  // 声带：平时一条平平的线，发声的时候振动
+  x.save();x.lineCap="round";for(const[l,c]of[[4,"#ffd9cc28"],[2.800,"#ffd9cc38"]]){x.beginPath();x.moveTo(150,188);x.lineTo(170,187.200);x.lineWidth=l;x.strokeStyle=c;x.stroke()}
+  x.beginPath();for(let i=0;i<=44;i++){const X=149.500+i*.475,Y=188-i*.018+Math.sin(i*.52-t/52)*2.700*q.h*Math.sin(i/44*Math.PI)**.8;i?x.lineTo(X,Y):x.moveTo(X,Y)}x.lineWidth=1.400+.5*q.h;x.strokeStyle="#fff";x.globalAlpha=.8+.2*q.h;x.stroke();x.restore();
   // 小箭头：跟着气一起走
   const arrow=(P,S,F,al,end,far)=>{if(al<.05)return;for(let k=0;k<9;k++){const s=q.ph-k*125;if(s<8)break;if(s>F-4||s>end+far-8)continue;const p=on(P,S,s),b=on(P,S,s-7),f=Math.min(1,(s-8)/24,(end+far-8-s)/20)*Math.min(1,al*1.300);if(f<=0)continue;const inM=s<end-6;x.save();x.translate(p[0],p[1]+(s>end?(s-end)*.03:0));x.rotate(Math.atan2(p[1]-b[1],p[0]-b[0]));x.globalAlpha=f;x.fillStyle=inM?"#fff":"#1f9c6c";x.beginPath();x.moveTo(6,0);x.lineTo(-1.500,-4.600);x.lineTo(-1.200,-1.700);x.lineTo(-9,-1.100);x.lineTo(-9,1.100);x.lineTo(-1.200,1.700);x.lineTo(-1.500,4.600);x.closePath();x.fill();x.restore()}};
   if(q.an>.3&&q.an>q.ao)arrow(nas,SN,q.fn,q.an,LN,30);else arrow(oral,SO,q.fo,q.ao,LO,q.far);
@@ -1535,23 +1535,25 @@ const MO=(()=>{
   if(q.kp>.05&&q.kq){const p=q.kq,r=11+Math.sin(t/240)*1.500;x.save();x.globalAlpha=q.kp;blob(x,p[0],p[1],r,r,0,"#2138c988");x.beginPath();x.arc(p[0],p[1],2.700,0,7);x.fillStyle="#2138c9";x.fill();x.lineWidth=1.200;x.strokeStyle="#fff";x.stroke();x.restore()}}
  let WPATH=null;const mixp=(a,b,k)=>[mix(a[0],b[0],k),mix(a[1],b[1],k)];
  // 正面：下半张脸，看嘴唇怎么动
- function lips(x,X,Y,w,h,q,d){x.save();const R=h*.24,F=new Path2D;F.roundRect?F.roundRect(X,Y,w,h,R):F.rect(X,Y,w,h);x.save();x.clip(F);
-  const s=h/87;x.translate(X+w/2,Y+h*.515);x.scale(s,s);
-  const W=(1-q.r*.4+q.s*.13-q.j*.08)*27.500,op=Math.max(0,q.l)*(3+q.j*10.500+q.r*6.500)*(1-q.f*.55),up=op*.42,dn=op*1.050+q.j*3,tu=8.900-q.r*.300-q.s*1.200-q.j*.8-(q.l<.05?1:0),td=12.200-q.r*2.200-q.j*1.600-q.s*1.800-(q.l<.05?1:0)-q.f*4.500,cy=q.s*-1.600,rd=q.r*2.500,ch=q.j*7;
+ function lips(x,X,Y,w,h,q,d){x.save();
+  const s=h/124,ch=q.j*8;x.translate(X+w/2,Y+h*.425);x.scale(s,s);
+  const W=(1-q.r*.4+q.s*.13-q.j*.08)*27.500,op=Math.max(0,q.l)*(3+q.j*10.500+q.r*6.500)*(1-q.f*.55),up=op*.42,dn=op*1.050+q.j*3,tu=11.200-q.r*1.400-q.s*2.200-q.j*1.200-(q.l<.05?.6:0),td=13-q.r*2.200-q.j*1.600-q.s*1.800-(q.l<.05?.6:0)-q.f*4.500,cy=q.s*-1.600,rd=q.r*2.500;
   const bl=(a,b,c,e,col)=>blob(x,a,b,c,e,0,col);
-  // 脖子、脸
-  x.fillStyle=lg(x,0,10,0,56,"#dd8250","#f0a87c","#f7bd98");x.fillRect(-80,-60,160,130);const Fc=curve([[-72,-60],[-70,-12],[-60,16+ch*.5],[-38,35+ch],[0,43+ch],[38,35+ch],[60,16+ch*.5],[70,-12],[72,-60]],1);x.fillStyle=rg(x,0,-8,80,"#fdd6ba","#fbc8a6","#f3a87c");x.fill(Fc);
+  // 脖子、脸：脸颊宽宽的，下巴圆圆的，脖子接在下面
+  const mir=P=>[...P,...P.slice(0,-1).reverse().slice(0,P.length-2).map(p=>[-p[0],p[1]])];
+  const N=curve(mir([[0,-51.500],[24,-47.500],[44,-34],[55.500,-14],[58.500,3],[56.500,14],[50.500,22],[47.500,30],[47.500,43],[42,52],[30,62],[15,68.500],[0,70.500]]),1);x.fillStyle=lg(x,0,34+ch,0,71,"#cc7038","#dc8c56","#f0b790");x.fill(N);x.save();x.clip(N);
+  const Fc=curve(mir([[0,-60],[30,-58],[62,-40],[74,-10],[68,10],[52,25+ch*.5],[34,37.500+ch*.9],[17,45+ch],[0,47.500+ch]]),1);x.fillStyle="#d5773c14";for(let i=5;i;i--){x.save();x.translate(0,i*.9);x.fill(Fc);x.restore()}x.fillStyle=rg(x,0,0,68,"#f9cdb0","#f7c4a4","#f2b18b","#e89a70");x.fill(Fc);rim(x,Fc,"#d9824f",.3,9,0,-1,14);x.restore();rim(x,N,"#c9764a",.22,5,0,0,10);
   // 脸颊、鼻子
-  bl(-40,-4,24,26,"#f2937060");bl(40,-4,24,26,"#f2937060");bl(-36,-16,22,17,"#ffe9da40");bl(36,-16,22,17,"#ffe9da40");x.save();x.translate(0,-4.500);x.scale(1.180,1);
-  bl(0,-36,12,14,"#ffe9d8c0");bl(-10.500,-27,7,8,"#dd8a6270");bl(10.500,-27,7,8,"#dd8a6270");bl(-10,-28,5,5.500,"#fcd0b2f0");bl(10,-28,5,5.500,"#fcd0b2f0");bl(0,-27,6.500,5.500,"#ffdcc6");bl(0,-20.500,11,3.200,"#c9704a78");x.fillStyle="#7c2c1cc0";for(const m of[-1,1]){x.beginPath();x.ellipse(m*5.200,-23.200,2.700,1.350,m*-.35,0,7);x.fill()}x.restore();
+  x.save();x.clip(N);bl(-42,-6,20,24,"#ee8a6448");bl(42,-6,20,24,"#ee8a6448");x.translate(0,2.500);x.scale(1.650,1.300);
+  bl(0,-38,8,16,"#ffe3d0a0");bl(-9.500,-27,6,7.500,"#d9805a68");bl(9.500,-27,6,7.500,"#d9805a68");bl(-9,-28,4.500,5,"#f8c4a6f0");bl(9,-28,4.500,5,"#f8c4a6f0");bl(0,-27,6.500,6,"#fcd3ba");bl(0,-21,10,2.800,"#c06a4470");x.fillStyle="#6f2616c8";for(const m of[-1,1]){x.beginPath();x.ellipse(m*5.600,-23.400,2.700,1.300,m*-.32,0,7);x.fill()}x.restore();
   // 人中、嘴角、下巴
-  bl(0,-up-tu-5.500,2.600,5,"#cf7f5a50");bl(-4,-up-tu-5,2.500,5,"#fff0e290");bl(4,-up-tu-5,2.500,5,"#fff0e290");bl(0,dn+td+4.500,W*.6,4.500,"#c4663f78");bl(0,dn+td+13,14,7,"#ffe3cf90");bl(-W-1.500,cy,4,4.500,"#c4663f48");bl(W+1.500,cy,4,4.500,"#c4663f48");if(q.s>.4)for(const m of[-1,1])bl(m*(W+7),cy-6,4,9,"#d8804f50");
+  bl(0,-up-tu-5.500,2.600,5,"#cf7f5a50");bl(-4,-up-tu-5,2.500,5,"#fff0e290");bl(4,-up-tu-5,2.500,5,"#fff0e290");bl(0,dn+td+4.500,W*.6,4.500,"#c4663f78");bl(0,dn+td+14,15,8,"#ffe3cf90");bl(-W-1.500,cy,4,4.500,"#c4663f48");bl(W+1.500,cy,4,4.500,"#c4663f48");if(q.s>.4)for(const m of[-1,1])bl(m*(W+7),cy-6,4,9,"#d8804f50");
   const inner=()=>{x.beginPath();if(q.r>.35){const a=W*(.9-.42*q.r);x.ellipse(0,(dn-up)*.5,a,(up+dn)*.56,0,0,7);x.closePath();return}x.moveTo(-W*.9,cy);x.bezierCurveTo(-W*.5,-up*1.200-rd*.3,-W*.18,-up*1.150,0,-up);x.bezierCurveTo(W*.18,-up*1.150,W*.5,-up*1.200-rd*.3,W*.9,cy);x.bezierCurveTo(W*.55,dn*1.250+rd*.3,W*.2,dn*1.080,0,dn*1.080);x.bezierCurveTo(-W*.2,dn*1.080,-W*.55,dn*1.250+rd*.3,-W*.9,cy);x.closePath()};
   // 上唇、下唇
   const all=()=>{x.beginPath();x.moveTo(-W,cy);x.bezierCurveTo(-W*.72,-up-tu*.62,-W*.36,-up-tu*1.180,-W*.17,-up-tu*1.080);x.quadraticCurveTo(-W*.06,-up-tu*.98,0,-up-tu*.8);x.quadraticCurveTo(W*.06,-up-tu*.98,W*.17,-up-tu*1.080);x.bezierCurveTo(W*.36,-up-tu*1.180,W*.72,-up-tu*.62,W,cy);x.bezierCurveTo(W*.78,dn+td*.7,W*.4,dn+td*1.050,0,dn+td*1.080);x.bezierCurveTo(-W*.4,dn+td*1.050,-W*.78,dn+td*.7,-W,cy);x.closePath()};
   x.save();all();x.lineJoin="round";x.strokeStyle="#d4695a14";for(const l of[6,5,4,3,2,1]){x.lineWidth=l;x.stroke()}x.fillStyle="#c65a50";x.fill();x.clip();
-  x.beginPath();x.moveTo(-W,cy);x.bezierCurveTo(-W*.72,-up-tu*.62,-W*.36,-up-tu*1.180,-W*.17,-up-tu*1.080);x.quadraticCurveTo(-W*.06,-up-tu*.98,0,-up-tu*.8);x.quadraticCurveTo(W*.06,-up-tu*.98,W*.17,-up-tu*1.080);x.bezierCurveTo(W*.36,-up-tu*1.180,W*.72,-up-tu*.62,W,cy);x.bezierCurveTo(W*.5,-up*.7+1.500,W*.2,-up*.6+1.500,0,-up*.6+1.500);x.bezierCurveTo(-W*.2,-up*.6+1.500,-W*.5,-up*.7+1.500,-W,cy);x.closePath();x.fillStyle=lg(x,0,-up-tu,0,-up+2,"#e58d7c","#d46c60","#b54c46");x.fill();
-  x.beginPath();x.moveTo(-W,cy);x.bezierCurveTo(-W*.78,dn+td*.7,-W*.4,dn+td*1.050,0,dn+td*1.080);x.bezierCurveTo(W*.4,dn+td*1.050,W*.78,dn+td*.7,W,cy);x.bezierCurveTo(W*.5,dn*.6,W*.2,dn*.6-1,0,dn*.6-1);x.bezierCurveTo(-W*.2,dn*.6-1,-W*.5,dn*.6,-W,cy);x.closePath();x.fillStyle=lg(x,0,dn-1,0,dn+td,"#cd6258","#eb9584","#de7f6e");x.fill();
+  x.beginPath();x.moveTo(-W,cy);x.bezierCurveTo(-W*.72,-up-tu*.62,-W*.36,-up-tu*1.180,-W*.17,-up-tu*1.080);x.quadraticCurveTo(-W*.06,-up-tu*.98,0,-up-tu*.8);x.quadraticCurveTo(W*.06,-up-tu*.98,W*.17,-up-tu*1.080);x.bezierCurveTo(W*.36,-up-tu*1.180,W*.72,-up-tu*.62,W,cy);x.bezierCurveTo(W*.5,-up*.7+1.500,W*.2,-up*.6+1.500,0,-up*.6+1.500);x.bezierCurveTo(-W*.2,-up*.6+1.500,-W*.5,-up*.7+1.500,-W,cy);x.closePath();x.fillStyle=lg(x,0,-up-tu,0,-up+2,"#e2907a","#d17059","#b05244");x.fill();
+  x.beginPath();x.moveTo(-W,cy);x.bezierCurveTo(-W*.78,dn+td*.7,-W*.4,dn+td*1.050,0,dn+td*1.080);x.bezierCurveTo(W*.4,dn+td*1.050,W*.78,dn+td*.7,W,cy);x.bezierCurveTo(W*.5,dn*.6,W*.2,dn*.6-1,0,dn*.6-1);x.bezierCurveTo(-W*.2,dn*.6-1,-W*.5,dn*.6,-W,cy);x.closePath();x.fillStyle=lg(x,0,dn-1,0,dn+td,"#cb6853","#e89c84","#dc8870");x.fill();
   // 唇纹和亮光
   x.lineWidth=.5;x.strokeStyle="#8f3f4238";for(let i=-6;i<=6;i++){const a=i/6.8*W;x.beginPath();x.moveTo(a*.93,dn+td*.2);x.quadraticCurveTo(a,dn+td*.5,a*.97,dn+td*(.95-Math.abs(i)*.055));x.stroke();if(i){x.beginPath();x.moveTo(a*.95,-up-tu*(.85-Math.abs(i)*.09));x.lineTo(a*.9,-up-tu*.12);x.stroke()}}
   bl(-W*.2,dn+td*.48,W*.24,td*.2,"#ffe9e3c0");bl(W*.22,dn+td*.52,W*.2,td*.17,"#ffe9e3a0");bl(-W*.15,-up-tu*.62,W*.2,tu*.16,"#ffe0d880");bl(W*.17,-up-tu*.62,W*.18,tu*.16,"#ffe0d870");
@@ -1565,20 +1567,20 @@ const MO=(()=>{
    const n=q.r>.7?1.200:5+q.s*1.200,tb=-up*1.250+Math.min(n,op*.6),TW=[4.200,3.500,3.700,3.300];let X0=0;for(let i=0;i<4;i++){const w=TW[i]*(1-q.r*.2),b=tb-(i===1?.5:i===3?.7:0)-i*.12;for(const sg of[1,-1]){const a=sg>0?X0:-X0-w;x.beginPath();x.moveTo(a,tb-16);x.lineTo(a+w,tb-16);x.lineTo(a+w,b-1.500);x.quadraticCurveTo(a+w,b,a+w-1.200,b);x.lineTo(a+1.200,b);x.quadraticCurveTo(a,b,a,b-1.500);x.closePath();x.fillStyle=lg(x,0,tb-8,0,tb,"#fffdf9",i>1?"#e3dad5":"#f1ebe6");x.fill();x.strokeStyle="#a8958e70";x.lineWidth=.35;x.stroke()}X0+=w}
    if(q.s>.4&&q.j<.3&&op>1.500){for(let i=-3;i<=3;i++){if(!i)continue;const c=(Math.abs(i)-.5)*5.600*Math.sign(i);x.beginPath();x.rect(c-2.600,dn*1.080-2.400,5.200,8);x.fillStyle="#f1ebe6";x.fill();x.strokeStyle="#b9a8a055";x.lineWidth=.4;x.stroke()}}
    const g=lg(x,0,-up*1.200,0,-up*1.200+4,"#2a0c0eb0","#2a0c0e00");x.fillStyle=g;x.fillRect(-W,-up*1.300,W*2,5);x.restore();x.lineWidth=.7;inner();x.strokeStyle="#8d3c40aa";x.stroke()}
-  x.restore();x.lineWidth=2.500;x.strokeStyle="#fff";x.stroke(F);x.restore()}
+  x.restore()}
  // 手机跟不上（两帧隔太久）就画粗一点点，动作先保住
  let Q=1,last=0,slow=0,lipK="",lipC=null;
  function draw(c,W,H,q){const now=performance.now(),gap=now-last;last=now;if(gap<120){slow=slow*.92+(gap>27?1:0)*.08;if(slow>.6&&Q>.6){Q-=.13;slow=0}}
   const d=Math.max(1,Math.min(2,window.devicePixelRatio||1)*Q),w=Math.round(W*d),h=Math.round(H*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}
-  const s=Math.min(W/256,H/230),uw=W/s,uh=H/s,top=-5-(uh-230)*.45,left=202-uw+Math.max(0,uw-256)*.42,R=left+uw,B=top+uh,x=c.getContext("2d"),set=y=>y.setTransform(s*d,0,0,s*d,-left*s*d,-top*s*d);
-  const lo=left<-90?Math.min(H*.62,((0-left)*s-14)/1.250):Math.max(56,Math.min(((25-left)*s-12)/1.250,(B-122)*s-10,W*.34)),ih=Math.min(lo,170),iw=ih*1.250,iy=H-ih-10,O=16,key=w+"x"+h;
+  const s=Math.min(W/234,H/197),uw=W/s,uh=H/s,top=11-(uh-197)*.5,left=205-uw+Math.max(0,uw-234)*.42,R=left+uw,B=top+uh,x=c.getContext("2d"),set=y=>y.setTransform(s*d,0,0,s*d,-left*s*d,-top*s*d);
+  const lo=left<-90?Math.min(H*.7,(4-left)*s-10):Math.min((41-left)*s-4,(B-122)*s,W*.34),ih=Math.max(56,Math.min(lo,190)),iw=ih*.97,iy=left<-90?(H-ih)/2:H-ih-5,O=4,key=w+"x"+h;
   let b=back.get(key);if(!b){if(back.size>3)back.clear();b=document.createElement("canvas");b.width=w;b.height=h;const y=b.getContext("2d");set(y);base(y,top,B,left,R);back.set(key,b)}
   x.setTransform(1,0,0,1,0,0);x.drawImage(b,0,0);set(x);side(x,q,top,B,left,R);
   const g=x.createLinearGradient(0,B-13,0,B);g.addColorStop(0,"#ffffff00");g.addColorStop(1,"#ffffff");x.fillStyle=g;x.fillRect(left-5,B-13,uw+10,16);
   x.setTransform(d,0,0,d,0,0);
   const k=[W,H,d,q.l,q.j,q.r,q.s,q.f,q.t[6][1]/3].map(n=>n.toFixed(2)).join();
-  if(k!==lipK){lipC=lipC||document.createElement("canvas");const cw=Math.ceil((iw+O*2)*d),ch=Math.ceil((ih+O*2)*d);if(lipC.width!==cw||lipC.height!==ch){lipC.width=cw;lipC.height=ch}const y=lipC.getContext("2d");y.setTransform(d,0,0,d,0,0);y.clearRect(0,0,iw+O*2,ih+O*2);for(let i=7;i;i--){y.beginPath();y.roundRect?y.roundRect(O-i,O-i+3,iw+i*2,ih+i*2,ih*.24+i):y.rect(O-i,O-i+3,iw+i*2,ih+i*2);y.fillStyle="#5a2a1a04";y.fill()}lips(y,O,O,iw,ih,q,d);lipK=k}
-  x.drawImage(lipC,10-O,iy-O,lipC.width/d,lipC.height/d)}
+  if(k!==lipK){lipC=lipC||document.createElement("canvas");const cw=Math.ceil((iw+O*2)*d),ch=Math.ceil((ih+O*2)*d);if(lipC.width!==cw||lipC.height!==ch){lipC.width=cw;lipC.height=ch}const y=lipC.getContext("2d");y.setTransform(d,0,0,d,0,0);y.clearRect(0,0,iw+O*2,ih+O*2);lips(y,O,O,iw,ih,q,d);lipK=k}
+  x.drawImage(lipC,6-O,iy-O,lipC.width/d,lipC.height/d)}
  return{line,at,pose,still,step,draw,REST,I,F}})();
 
 const VO={"tone":[[["妈","mā","d1"],["八","bā","d1"],["衣","yī","d1"],["汤","tāng","d1"],["书","shū","d1"],["七","qī","d1"],["屋","wū","d1"],["锅","guō","d1"],["猪","zhū","d2"],["秃","tū","d2"],["西","xī","d2"],["鸡","jī","d2"],["科","kē","d2"],["低","dī","d2"],["诗","shī","d3"],["弯","wān","d3"],["烟","yān","d3"],["灰","huī","d3"],["街","jiē","d3"],["通","tōng","d3"],["优","yōu","d3"],["千","qiān","d3"],["抛","pāo","d4"],["知","zhī","d4"],["英","yīng","d4"],["分","fēn","d4"],["因","yīn","d4"],["溜","liū","d4"],["冤","yuān","d4"]],[["麻","má","d1"],["拔","bá","d1"],["姨","yí","d1"],["糖","táng","d1"],["熟","shú","d1"],["骑","qí","d1"],["无","wú","d1"],["国","guó","d1"],["竹","zhú","d2"],["图","tú","d2"],["席","xí","d2"],["急","jí","d2"],["壳","ké","d2"],["敌","dí","d2"],["十","shí","d3"],["完","wán","d3"],["盐","yán","d3"],["回","huí","d3"],["节","jié","d3"],["同","tóng","d3"],["油","yóu","d3"],["钱","qián","d3"],["袍","páo","d4"],["直","zhí","d4"],["赢","yíng","d4"],["坟","fén","d4"],["银","yín","d4"],["流","liú","d4"],["圆","yuán","d4"]],[["马","mǎ","d1"],["把","bǎ","d1"],["椅","yǐ","d1"],["躺","tǎng","d1"],["鼠","shǔ","d1"],["起","qǐ","d1"],["五","wǔ","d1"],["果","guǒ","d1"],["煮","zhǔ","d2"],["土","tǔ","d2"],["洗","xǐ","d2"],["挤","jǐ","d2"],["渴","kě","d2"],["底","dǐ","d2"],["史","shǐ","d3"],["碗","wǎn","d3"],["眼","yǎn","d3"],["毁","huǐ","d3"],["姐","jiě","d3"],["桶","tǒng","d3"],["有","yǒu","d3"],["浅","qiǎn","d3"],["跑","pǎo","d4"],["纸","zhǐ","d4"],["影","yǐng","d4"],["粉","fěn","d4"],["引","yǐn","d4"],["柳","liǔ","d4"],["远","yuǎn","d4"]],[["骂","mà","d1"],["爸","bà","d1"],["意","yì","d1"],["烫","tàng","d1"],["树","shù","d1"],["气","qì","d1"],["雾","wù","d1"],["过","guò","d1"],["住","zhù","d2"],["兔","tù","d2"],["细","xì","d2"],["记","jì","d2"],["课","kè","d2"],["弟","dì","d2"],["是","shì","d3"],["万","wàn","d3"],["燕","yàn","d3"],["会","huì","d3"],["借","jiè","d3"],["痛","tòng","d3"],["又","yòu","d3"],["欠","qiàn","d3"],["炮","pào","d4"],["治","zhì","d4"],["硬","yìng","d4"],["份","fèn","d4"],["印","yìn","d4"],["六","liù","d4"],["院","yuàn","d4"]]],"pair":{"bp":[[["八","bā","y1"],["趴","pā","s3"]],[["包","bāo","y1"],["抛","pāo","s3"]],[["爸","bà","s2"],["怕","pà","s2"]],[["报","bào","s2"],["炮","pào","s2"]],[["步","bù","s3"],["铺","pù","s3"]],[["半","bàn","s4"],["盼","pàn","s4"]],[["饱","bǎo","s4"],["跑","pǎo","d4"]]],"dt":[[["肚","dù","y1"],["兔","tù","y2"]],[["到","dào","y1"],["套","tào","y2"]],[["刀","dāo","s1"],["掏","tāo","s3"]],[["搭","dā","s3"],["他","tā","s1"]],[["点","diǎn","s3"],["舔","tiǎn","s3"]],[["敌","dí","d2"],["题","tí","d5"]],[["底","dǐ","v3"],["体","tǐ","v3"]]],"gk":[[["哥","gē","y1"],["科","kē","s3"]],[["狗","gǒu","y2"],["口","kǒu","s2"]],[["姑","gū","y5"],["哭","kū","s1"]]],"jq":[[["鸡","jī","y1"],["七","qī","y2"]],[["家","jiā","y1"],["掐","qiā","s3"]],[["街","jiē","y1"],["切","qiē","y2"]],[["金","jīn","y1"],["亲","qīn","y3"]],[["尖","jiān","y3"],["千","qiān","y3"]],[["江","jiāng","y3"],["枪","qiāng","y2"]],[["挤","jǐ","s6"],["起","qǐ","s2"]],[["急","jí","d2"],["骑","qí","d1"]]],"zhch":[[["猪","zhū","y2"],["出","chū","s3"]],[["专","zhuān","y6"],["穿","chuān","y6"]],[["装","zhuāng","y6"],["窗","chuāng","y6"]],[["钟","zhōng","y6"],["冲","chōng","y6"]],[["找","zhǎo","s5"],["吵","chǎo","s5"]]],"zc":[[["早","zǎo","y5"],["草","cǎo","s5"]],[["脏","zāng","s1"],["苍","cāng","s5"]],[["字","zì","s5"],["次","cì","y2"]],[["最","zuì","s5"],["脆","cuì","s5"]],[["尊","zūn","s5"],["村","cūn","s5"]]],"zzh":[[["早","zǎo","v3"],["找","zhǎo","v3"]],[["组","zǔ","v3"],["煮","zhǔ","v3"]],[["脏","zāng","v3"],["张","zhāng","v3"]],[["字","zì","v3"],["志","zhì","v3"]]],"cch":[[["次","cì","v3"],["翅","chì","v3"]],[["粗","cū","v3"],["出","chū","v3"]],[["草","cǎo","v3"],["吵","chǎo","v3"]],[["葱","cōng","v3"],["冲","chōng","v3"]],[["村","cūn","v3"],["春","chūn","v3"]]],"ssh":[[["岁","suì","v3"],["睡","shuì","v3"]],[["素","sù","v3"],["树","shù","v3"]],[["四","sì","v3"],["是","shì","v3"]],[["苏","sū","v3"],["书","shū","v3"]],[["三","sān","v3"],["山","shān","v3"]],[["散","sàn","v3"],["扇","shàn","v3"]]]},"word":{"v1":[["谢谢","xièxie"],["再见","zàijiàn"],["晚上","wǎnshang"],["中午","zhōngwǔ"],["今天","jīntiān"],["明天","míngtiān"],["朋友","péngyou"],["妈妈","māma"],["老师","lǎoshī"],["学生","xuésheng"],["电话","diànhuà"],["咖啡","kāfēi"],["牛奶","niúnǎi"],["鸡蛋","jīdàn"],["面包","miànbāo"],["水果","shuǐguǒ"],["苹果","píngguǒ"],["飞机","fēijī"],["火车","huǒchē"],["天气","tiānqì"],["漂亮","piàoliang"],["高兴","gāoxìng"],["喜欢","xǐhuan"],["帮忙","bāngmáng"],["休息","xiūxi"],["生日","shēngrì"],["礼物","lǐwù"],["音乐","yīnyuè"],["眼睛","yǎnjing"],["耳朵","ěrduǒ"],["声音","shēngyīn"],["名字","míngzi"],["钥匙","yàoshi"],["衣服","yīfu"],["感冒","gǎnmào"],["跑步","pǎobù"],["开心","kāixīn"]],"v2":[["图书馆","tú shū guǎn"],["办公室","bàn gōng shì"],["公共汽车","gōng gòng qì chē"],["自行车","zì xíng chē"],["洗衣机","xǐ yī jī"],["照相机","zhào xiàng jī"],["服务员","fú wù yuán"],["没关系","méi guānxi"],["对不起","duì bu qǐ"],["为什么","wèi shén me"],["怎么样","zěn me yàng"],["西红柿","xī hóng shì"],["羽毛球","yǔ máo qiú"],["乒乓球","pīng pāng qiú"],["普通话","pǔ tōng huà"],["幼儿园","yòu ér yuán"],["博物馆","bó wù guǎn"],["小伙子","xiǎo huǒ zi"],["一路平安","yí lù píng ān"],["自言自语","zì yán zì yǔ"],["不好意思","bù hǎo yì si"],["一路顺风","yí lù shùn fēng"],["公用电话","gōng yòng diàn huà"],["出租汽车","chū zū qì chē"]]}},TNW={"m":[0.249,0.194,0.107,-0.003,-0.12,-0.195,-0.192,-0.099,0.059,-0.126,0.827,0.545,-0.365,1.235,-0.112],"s":[0.589,0.532,0.454,0.372,0.323,0.341,0.441,0.616,0.814,0.842,0.564,0.368,0.834,0.45,0.728],"n":[[[[0.106,-0.338,-0.467,0.586,-0.125,0.024,0.041,-0.144,-0.288,-0.223,0.495,-0.12,-0.559,-0.062,-0.097,-0.008,0.53,-0.029,0.071,-0.079],[-0.074,0.039,0.022,0.197,0.163,0.051,0.319,-0.197,0.067,0.034,0.192,-0.026,-0.066,0.495,0.165,-0.051,0.004,-0.04,0.091,0.104],[-0.211,0.092,0.159,-0.039,0.179,0.188,0.286,-0.054,0.128,0.037,-0.011,0.089,0.088,0.454,0.176,-0.202,-0.354,-0.125,0.026,0.297],[-0.29,0.063,0.16,-0.343,0.039,0.425,0.152,0.087,0.045,-0.039,0.009,0.229,0.101,0.032,-0.002,-0.48,-0.295,-0.272,0.302,0.408],[-0.422,-0.146,-0.108,-0.369,0.068,0.368,-0.189,0.233,-0.082,0.021,-0.043,0.323,-0.007,-0.402,-0.019,-0.41,-0.069,-0.246,-0.175,0.498],[-0.165,-0.244,-0.209,-0.303,0.189,0.44,-0.306,0.435,-0.106,-0.158,-0.117,0.383,-0.064,-0.421,0.148,-0.502,0.013,-0.325,-0.568,0.413],[0.077,0.058,0.086,-0.031,0.081,0.082,-0.134,0.424,0.065,-0.171,-0.315,0.127,0.097,-0.266,0.132,-0.088,0.411,-0.106,-0.311,-0.009],[0.255,0.135,0.145,-0.105,-0.08,-0.269,-0.115,0.09,0.144,-0.112,-0.247,-0.146,0.256,-0.14,0.017,0.3,-0.106,0.167,0.107,-0.502],[0.217,0.156,0.138,0.021,-0.231,-0.543,-0.11,-0.349,0.004,0.378,-0.066,-0.305,0.139,0.046,-0.279,0.592,-0.181,0.415,0.068,-0.333],[0.093,0.248,0.305,-0.253,-0.097,-0.363,-0.092,-0.158,0.137,0.344,-0.278,-0.143,0.345,0.06,-0.137,0.397,-0.366,0.284,0.024,-0.173],[-0.597,-0.698,-0.758,0.277,0.738,-0.116,-0.293,-0.229,-0.221,-0.127,0.266,-0.011,-0.631,0.086,0.618,0.14,-0.35,0.117,0.271,-0.439],[-0.066,-0.022,-0.031,0.136,0.04,0.117,0.044,0.228,0.025,-0.476,0.159,0.008,-0.202,0.235,-0.008,-0.094,0.407,-0.11,-0.3,-0.418],[-0.373,-0.024,0.075,-0.479,0.255,0.522,-0.046,0.419,0.09,-0.139,-0.21,0.42,0.181,-0.208,0.218,-0.556,-0.178,-0.382,-0.188,0.52],[0.35,0.311,0.195,0.246,-0.491,-0.107,0.083,-0.638,-0.156,0.447,0.322,-0.141,-0.453,-0.158,-0.571,0.094,0.481,0.144,-0.407,0.229],[-0.115,-0.181,0.054,-0.317,0.205,-0.571,-0.234,-0.321,-0.166,0.171,-0.431,-0.325,0.403,0.044,0.136,0.658,-0.165,0.439,-0.241,-0.111]],[0.436,-0.435,-0.986,0.108,-0.144,0.402,0.335,-0.61,0.937,-0.171,0.638,-0.16,-0.694,-0.022,-0.283,-0.353,-0.133,-0.348,-0.973,-1.209],[[0.818,0.059,-0.521,-0.333],[0.807,-0.064,-0.092,-0.683],[0.838,0.113,-0.508,-0.478],[0.042,-0.883,0.655,0.238],[-0.759,-0.215,0.311,0.635],[0.853,-0.547,-0.431,0.112],[0.236,-0.403,0.202,-0.037],[0.458,-0.368,0.582,-0.708],[-0.023,-0.392,-0.086,0.498],[-0.014,-0.027,0.66,-0.664],[-0.161,-0.376,0.704,-0.166],[0.309,-0.544,0.189,0.02],[0.501,0.278,-0.934,0.216],[-0.27,-0.724,0.416,0.587],[-0.592,-0.261,0.161,0.726],[-1.012,0.694,0.479,-0.147],[0.427,-0.327,0.513,-0.672],[-0.555,0.383,0.291,-0.145],[0.08,-0.044,-0.869,0.807],[0.143,-0.616,-0.57,1.067]],[-0.615,-0.891,0.753,0.939]],[[[-0.025,0.533,0.033,-0.02,-0.437,0.017,-0.152,0.437,0.025,-0.144,0.304,0.155,-0.336,0.089,0.019,0.177,-0.112,0.136,-0.565,-0.31],[-0.026,0.278,0.142,-0.03,0.027,-0.188,-0.002,-0.012,0.067,0.151,0.035,-0.215,-0.041,-0.271,-0.034,0.039,-0.008,-0.114,-0.176,-0.355],[-0.051,0.043,0.101,-0.096,0.152,-0.434,0.061,-0.158,0.201,0.273,-0.079,-0.249,0.114,-0.26,0.13,-0.15,-0.026,-0.275,0.053,-0.199],[-0.111,0.007,0.228,-0.228,0.197,-0.309,-0.031,-0.15,0.496,0.427,0.08,-0.013,0.13,-0.18,0.493,-0.288,-0.074,-0.375,0.421,0.11],[-0.08,-0.053,-0.205,-0.18,0.045,-0.044,-0.207,0.1,0.427,0.243,0.136,0.022,-0.051,0.31,0.519,-0.55,0.053,-0.47,0.336,0.403],[-0.258,-0.126,-0.695,-0.287,-0.003,0.293,-0.109,0.164,0.447,-0.245,0.146,-0.175,-0.121,0.424,0.499,-0.447,-0.117,-0.455,0.216,0.412],[-0.236,-0.363,-0.368,-0.15,-0.002,0.401,0.194,-0.06,0.055,-0.662,-0.048,-0.095,0.009,0.111,0.099,-0.131,-0.232,0.011,-0.007,0.141],[-0.002,-0.332,0.103,0.112,0.032,0.264,0.177,-0.141,-0.304,-0.042,-0.204,0.087,0.089,-0.067,-0.295,0.185,-0.234,0.522,0.121,0.13],[0.382,-0.077,0.175,0.4,0.1,-0.024,-0.021,-0.115,-0.563,0.073,-0.173,0.219,0.127,0.013,-0.539,0.406,0.423,0.208,-0.021,0.015],[0.259,-0.298,0.097,0.267,0.271,-0.022,0.06,-0.275,-0.375,0.123,-0.254,0.07,0.243,-0.051,-0.359,0.168,0.354,0.105,0.247,0.153],[0.145,0.381,0.406,0.134,0.175,-0.215,-0.506,0.737,-0.099,-0.043,0.469,-0.71,-0.502,-0.047,-0.147,-0.79,-0.242,0.272,-0.217,-0.187],[-0.107,0.031,-0.249,-0.097,-0.467,-0.257,0.002,-0.008,0.083,-0.318,-0.055,-0.018,-0.078,-0.081,0.047,-0.04,-0.593,0.366,-0.158,-0.145],[-0.279,-0.229,-0.24,-0.338,0.177,-0.015,-0.022,-0.072,0.57,0.155,0.039,-0.208,0.051,0.1,0.607,-0.63,-0.222,-0.452,0.458,0.345],[0.287,0.289,0.049,0.103,-0.672,-0.15,0.163,-0.181,-0.002,-0.072,-0.188,0.371,0.157,0.664,-0.09,0.731,0.493,-0.259,-0.157,-0.057],[0.39,-0.449,-0.036,0.458,0.383,-0.116,-0.262,-0.019,-0.674,-0.065,-0.023,-0.174,0.075,0.052,-0.638,-0.077,0.047,0.086,0.322,0.224]],[-0.353,0.82,-0.366,-0.317,-0.164,0.005,-0.298,0.95,0.386,-0.74,-0.135,-0.065,-0.976,0.887,0.149,0.958,-0.374,0.993,-0.059,-0.226],[[-0.503,0.39,0.393,-0.314],[-0.236,-0.47,0.857,-0.123],[-0.019,-0.109,-0.628,0.795],[-0.599,0.389,0.261,-0.12],[-0.186,0.283,-0.748,0.557],[0.456,0.274,-0.55,-0.167],[0.571,-0.327,0.003,-0.29],[-0.767,-0.077,0.402,0.492],[1.024,-0.75,-0.353,0.107],[0.084,-0.047,-0.585,0.504],[-0.482,0.38,-0.301,0.315],[0.639,0.213,-0.177,-0.683],[0.526,0.136,-0.287,-0.404],[0.193,0.331,0.314,-0.82],[1.06,-0.796,-0.113,-0.116],[1.041,0.477,-1.132,-0.215],[0.085,0.348,0.526,-0.968],[-0.066,0.559,0.528,-0.981],[0.02,0.717,-0.654,-0.129],[0.103,0.649,-0.45,-0.272]],[-0.729,-1.105,0.666,1.279]]]},WEB=(()=>{try{return self===top&&!/claude|anthropic/.test(location.hostname)}catch(e){return false}})(),SITE="https://everpeace-cheung.github.io/miaodong/#say";
