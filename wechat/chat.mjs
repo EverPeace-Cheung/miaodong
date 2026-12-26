@@ -25,6 +25,9 @@ const CLAUDE_TIMEOUT_MS = 180_000;
 const MAX_MESSAGE_CHARS = 2000;
 const NEW_TOPIC = new Set(["换个话题", "重新开始", "/new"]);
 
+// 电脑上要是设过 API 密钥，claude 会改用它并按量收费。这里去掉，只用登录的账号。
+delete process.env.ANTHROPIC_API_KEY;
+
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const log = (text) => console.log(`${new Date().toLocaleTimeString("zh-CN", { hour12: false })}  ${text}`);
 

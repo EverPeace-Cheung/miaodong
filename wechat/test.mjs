@@ -23,7 +23,7 @@ const args = process.argv.slice(2);
 if (args[0] === "--version") process.exit(0);
 if (args[0] === "auth") { console.log('{"loggedIn": ' + !process.env.FAKE_LOGGED_OUT + '}'); process.exit(0); }
 const prompt = fs.readFileSync(0, "utf8");
-fs.appendFileSync(process.env.FAKE_LOG, JSON.stringify({ args, prompt, cwd: process.cwd() }) + "\\n");
+fs.appendFileSync(process.env.FAKE_LOG, JSON.stringify({ args, prompt, cwd: process.cwd(), apiKey: process.env.ANTHROPIC_API_KEY }) + "\\n");
 const resume = args[args.indexOf("--resume") + 1];
 if (args.includes("--resume") && resume === "gone") { console.error("No conversation found with session ID: gone"); process.exit(1); }
 if (prompt.includes("坏掉")) { console.log(JSON.stringify({ is_error: true, result: "额度用完了" })); process.exit(1); }
@@ -107,7 +107,7 @@ async function start({ statuses = [], state, env = {} } = {}) {
 const LOGGED_IN = { token: "old", userId: ME };
 
 test("扫码、收消息、回消息，只理本人", async () => {
-  const t = await start({ statuses: [{ status: "wait" }, { status: "scaned" }] });
+  const t = await start({ statuses: [{ status: "wait" }, { status: "scaned" }], env: { ANTHROPIC_API_KEY: "sk-test" } });
   await until(() => t.app.output.includes("已连上微信"), "登录");
   assert.match(t.page(), /连上了/);
   assert.equal(fs.statSync(path.join(t.home, "state.json")).mode & 0o777, 0o600);
@@ -131,6 +131,7 @@ test("扫码、收消息、回消息，只理本人", async () => {
   const [call] = t.claudeCalls();
   assert.equal(call.args[call.args.indexOf("--tools") + 1], "", "不能给 Claude 任何工具");
   assert.ok(call.args.includes("--strict-mcp-config"));
+  assert.equal(call.apiKey, undefined, "不能用按量收费的 API 密钥");
   assert.equal(fs.realpathSync(call.cwd), fs.realpathSync(path.join(t.home, "chat")));
 });
 
