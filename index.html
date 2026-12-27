@@ -366,10 +366,10 @@ html.opening{overflow:hidden}
 /* 上次点的那个：一圈淡蓝，喵听那一行也是淡蓝，写着“上次” */
 .it.lt:not(.lk),.zc.lt{box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 26%,#fff)!important}.kinds .rw.lt,.cd:not(.kinds) .ls .it.lt{background:color-mix(in srgb,var(--acc) 7%,#fff)!important;box-shadow:none!important}.kinds .rw.lt b::after,.cd:not(.kinds) .ls .it.lt b::after{content:"上次";margin-left:8px;font-size:13px;font-weight:500;color:var(--acc)}
 .kinds .it.lt{box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 38%,#fff)!important}.kinds .it.lt:not(.y):not(.p){background:#fff;color:var(--acc);font-weight:600}.smg .it.lt:not(.y),.zc.lt:not(.y):not(.n){color:var(--acc)}
-/* 点一下：圆圈变实心蓝、整行变蓝（.tap），名字飞上去（.fly） */
+/* 点一下：圆圈变实心蓝、鼓起来，整行变蓝（.tap） */
 .kinds .rw.tap,.cd:not(.kinds) .ls .it.tap{background:color-mix(in srgb,var(--acc) 15%,#fff)!important}.kinds .rw.tap b,.ls .it.tap b{color:var(--acc);font-weight:600}
-.kinds .it.tap,.smg .it.tap,.zc.tap{background:var(--acc)!important;color:#fff!important;transform:scale(1.16)!important;box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 30%,#fff)!important;z-index:1;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}.zc.tap{transform:scale(1.07)!important}.zc.tap small{color:#ffffffd9}
-.pkg{pointer-events:none}.fly{position:fixed;z-index:30;font-size:17px;line-height:22px;font-weight:600;white-space:nowrap;transform-origin:0 0;pointer-events:none}
+.kinds .it.tap,.smg .it.tap,.zc.tap{background:var(--acc)!important;color:#fff!important;transform:scale(1.16)!important;box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 30%,#fff)!important;z-index:1;transition:transform .15s cubic-bezier(.3,1.6,.5,1)}.zc.tap{transform:scale(1.07)!important}.zc.tap small{color:#ffffffd9}
+.pkg{pointer-events:none}
 /* 分组的白卡片和列表 */
 .cd,#trL .cd,#voL .cd,#vpL .cd,#ev .cd{border-radius:26px;padding:16px;box-shadow:none}.dc{border-radius:30px;background:#fff;box-shadow:none}
 .pane h3,#trL h3,#voL h3,.stk .h3s h3,.book h3,.pg h3,#ev .cd h3{font-size:17px;line-height:22px;font-weight:600}
@@ -1300,29 +1300,22 @@ function finish(){
   $("homeT").textContent=["回主页","回喵听","回记录","回主页","回喵说","回练习","回喵读","回喵拼","回喵测"][from];$("yes").textContent=$("homeT").textContent;
   show("end");
 }
-const home=()=>{hush();voOff();pauseT();exam=-1;$("sheet").hidden=true;$("ask").hidden=true;show("start");hello();if(set.tab)cards();if(set.tab===1)seen($("trL"))};
-// 上次点的那个：不在屏幕里就滑过去，再轻轻跳一下
-const seen=w=>{const e=w.querySelector(".it.lt,.zc.lt");if(!e)return;const r=e.getBoundingClientRect();if(!r.height)return;if(r.top<120||r.bottom>innerHeight-110)scrollTo(0,scrollY+r.top-innerHeight*.45);mo(e,[{scale:1},{scale:1.16,offset:.4},{scale:1}],{duration:520,delay:360})};
+const home=()=>{hush();voOff();pauseT();exam=-1;$("sheet").hidden=true;$("ask").hidden=true;show("start");hello();if(set.tab===1)seen($("trL"));else if(set.tab&&set.tab!==6&&set.tab!==7)cards()};
+// 上次点的那个有颜色；不在屏幕里就滑过去
+const seen=w=>{const e=w.querySelector(".it.lt,.zc.lt"),r=e&&e.getBoundingClientRect();if(r&&r.height&&(r.top<120||r.bottom>innerHeight-110))scrollTo(0,scrollY+r.top-innerHeight*.45);soft(w.closest(".pane"))};
 $("go").onclick=$("horn").onclick=()=>go2(nextUp());$("redo").onclick=()=>qT>=0?goT(qT):exId?go(exId):booked().length?bookRound():go2(nextUp());
 // ---------- 点一下：先看清点的是哪一个，再进去。直接跳走会不知道点了哪里，也怕点错（她说的，2026 年 12 月 27 日）
-// 圆圈变实心蓝、整行变蓝，停一小下，名字从那一行飞到最上面变成标题。滑动列表的时候不会亮
+// 只有一个动作：手指一碰就变蓝、鼓起来，松手马上进去，整页一起出来。名字飞上去、内容一个个出来她试过，太慢也太乱。滑动列表的时候不会亮
 let pkT=0,dnT=0;
 const tapEl=t=>{const w=t.closest("#trL .rw");return t.closest("#trL .it,#vpL .it,#voL .it,#voL .zc")||w&&([...w.querySelectorAll(".it")].find(x=>!x.classList.contains("y"))||w.querySelector(".it"))},      // 点名字，就从还没过的那个开始
   unTap=()=>document.querySelectorAll(".tap").forEach(e=>e.classList.remove("tap")),
   tapOn=b=>{unTap();b.classList.add("tap");const w=b.closest(".kinds .rw");if(w)w.classList.add("tap")},
-  txtR=n=>{const r=document.createRange();r.selectNodeContents(n);return r.getBoundingClientRect()};
-$("start").addEventListener("pointerdown",e=>{const b=!e.button&&!pkT&&tapEl(e.target);clearTimeout(dnT);if(b&&!b.classList.contains("lk"))dnT=setTimeout(()=>tapOn(b),60)});
+  soft=e=>mo(e,[{opacity:.4},{opacity:1}],{duration:150,easing:"ease-out"});      // 整页一起淡入（从 0 开始会闪一下白），进去和回来都用它
+$("start").addEventListener("pointerdown",e=>{const b=!e.button&&!pkT&&tapEl(e.target);clearTimeout(dnT);if(b&&!b.classList.contains("lk"))dnT=setTimeout(()=>tapOn(b),30)});
 ["pointerup","pointercancel"].forEach(n=>document.addEventListener(n,()=>{clearTimeout(dnT);if(!pkT)dnT=setTimeout(()=>{if(!pkT)unTap()},n==="pointerup"?140:0)}));
 function pick(b,start){
   if(pkT)return;clearTimeout(dnT);tapOn(b);safe(()=>navigator.vibrate&&navigator.vibrate(8));$("start").classList.add("pkg");
-  pkT=setTimeout(()=>{const t=(b.closest(".kinds .rw")||b).querySelector("b"),n=t.firstChild,r=txtR(n),z=parseFloat(getComputedStyle(t).fontSize);
-    pkT=0;$("start").classList.remove("pkg");unTap();start();
-    const pg=[$("play"),$("vo")].find(x=>!x.hidden);if(!pg||calm.matches)return;      // 先问戴没戴助听器的时候，还没进去
-    row([...pg.children].slice(1),[{opacity:0,translate:"0 18px"},{opacity:1,translate:"0 0"}],{duration:380,delay:110},50);mo(pg.querySelector(".tt .dots"),[{opacity:0},{opacity:1}],{duration:260,delay:360});
-    const p=pg.querySelector(".tt p"),h=p.firstChild;if(!h.data.startsWith(n.data))return;
-    const q=txtR(h),f=document.createElement("b"),k=z/17;f.className="fly";f.textContent=h.data;f.style.left=q.left+"px";f.style.top=q.top+"px";document.body.append(f);p.style.opacity=0;
-    const a=mo(f,[{translate:`${r.left-q.left}px ${r.top-q.top}px`,scale:k,color:"#2138c9"},{translate:"0 0",scale:1,color:"#1c1c1e"}],{duration:440,fill:"both",easing:"cubic-bezier(.3,.7,.2,1)"}),end=()=>{f.remove();p.style.opacity=""};
-    a?a.finished.then(end,end):end()},320)}
+  pkT=setTimeout(()=>{pkT=0;$("start").classList.remove("pkg");unTap();start();soft([$("play"),$("vo")].find(x=>!x.hidden))},110)}
 $("trL").onclick=e=>{if(e.target.closest("#goT")){const L=set.lv;return!openL(L)?say1(lockT(L)):!done(L)?say1(`先把${LVN[L]}剩下的 ${leftIn(L)} 项练过，就能考了`):goT(L)}const b=tapEl(e.target);if(!b)return;if(openL(set.lv))return pick(b,()=>go(b.dataset.id));mo(b,[{scale:1},{scale:.88},{scale:1}],{duration:240});say1(lockT(set.lv))};
 $("home").onclick=$("yes").onclick=()=>{set.tab=from===3?0:from;drawSet();home()};
 $("toBk").onclick=()=>{set.tab=2;drawSet();home();$("book").scrollIntoView({block:"start"})};
