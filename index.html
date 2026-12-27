@@ -349,7 +349,7 @@ html.opening{overflow:hidden}
 .big[data-e]::after{color:#ffffffd1!important}
 .big:disabled{background-color:color-mix(in srgb,var(--acc) 10%,#fff);color:var(--acc);opacity:1}
 .alt,#ev .alt,.lg .ent .alt,.lg .two .alt{background-color:var(--fill);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}[data-p="1"].alt{background-color:var(--fill2)!important;box-shadow:none}
-:is(#ev,.tc,.pane) .alt,.sws~.alt{background-color:#fff}.cd .alt{background-color:var(--fill)}
+:is(#ev,.tc,.pane) .alt,.sws~.alt{background-color:#fff}:is(#start,#ev) .cd .alt{background-color:var(--fill)}
 .ic{width:44px;height:44px;background-color:#ffffffc7;box-shadow:inset 0 0 0 .5px #0000001f,0 4px 14px -4px #0000002e}.foot .ic{width:50px;height:50px}#play .top>.sp,#vo .top>.sp,#ev .top>.sp{width:44px}
 /* 标题：底栏的几页是大标题；点进去的页，标题在顶上中间，往上滑会一直在 */
 .pane>h2{gap:10px;margin:2px 0 0;font-size:34px;line-height:41px;font-weight:700;letter-spacing:.01em}.pane>h2[data-e]::after{font-size:15px}
@@ -368,7 +368,13 @@ html.opening{overflow:hidden}
 .ls .it::after,.rows button::after,.evo.pk button::after{content:"";flex:none;width:8px;height:8px;margin-right:2px;border:solid #3c3c434d;border-width:2px 2px 0 0;transform:rotate(45deg)}
 .ls :is(.it+.it,.rw+.rw>.it:first-child)::before,.rows button+button::before,.evo.pk button+button::before{content:"";position:absolute;left:46px;right:16px;top:0;height:1px;background:var(--sep);transform:scaleY(.5)}
 .ck{display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1.500px #3c3c4342;color:#fff}.ck.y{background:var(--acc);box-shadow:none}.ls .it.lk{background:none}.lk .ck{box-shadow:none;color:var(--soft)}.lk .ck svg{margin:0;opacity:.6}.ls .it.lk::after{display:none}
-#trS{min-height:44px;margin:10px 118px 0 16px;font-size:15px;line-height:21px}.cat{top:-43px;bottom:auto;right:14px}
+#trS{min-height:56px;margin:12px 118px 0 16px;font-size:15px;line-height:21px}.cat{top:-79px;bottom:auto;right:14px}
+/* 喵听：一种一行，右边是圆圈 */
+#start .kinds{margin-top:12px}#start .kinds:first-child{margin-top:14px}.kinds .rw{position:relative;display:flex;align-items:center;gap:8px;min-height:54px;padding:0 14px 0 16px;cursor:pointer;touch-action:manipulation}.kinds .rw b{flex:1;font-size:17px;line-height:22px;font-weight:400}
+.kinds .rw+.rw::before{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;background:var(--sep);transform:scaleY(.5)}
+.kinds .it,.kinds .it:active{display:grid;place-items:center;flex:none;width:40px;height:40px;min-height:0;padding:0;border-radius:50%;background:var(--fill);font-size:15px;line-height:1;font-weight:500;transition:transform .2s}.kinds .it::before{display:none!important}.kinds .it::after{content:"";position:absolute;inset:-6px -4px;width:auto;height:auto;margin:0;border:0;transform:none}.kinds .it:active{transform:scale(1.1)}
+.kinds .it.p{background:radial-gradient(closest-side,#f1f1f3 calc(100% - 3.5px),#f1f1f300 calc(100% - 3px)),conic-gradient(var(--acc) calc(var(--p)*1%),#dcdce3 0)}.kinds .it.y{background:var(--acc);color:#fff;font-weight:600}
+.kinds .it.lk{background:var(--fill);color:var(--soft)}.kinds .it.lk::after{display:block}.kinds .it.lk svg{margin:0;opacity:.55}.kinds:has(.lk) .rw b{color:var(--soft)}
 .tc p,#voL .cd p{margin:0 0 14px;font-size:15px;line-height:21px}#trL .tc{margin-top:26px}#trL .tc h3{margin:0 0 6px}.tc h3 span{font-size:15px}
 .rows{padding:0!important;overflow:hidden}.rows button{position:relative;gap:14px;min-height:52px;padding:0 16px;font-size:17px;font-weight:400}.rows button span{margin:0 auto 0 0;font-size:17px;color:var(--ink)}.rows button svg{flex:none;color:var(--acc)}.rows button+button{border:0}.rows button+button::before{left:54px}.rows button:active{background:var(--fill)}
 .bye button{justify-content:center;color:#c9302c}.bye button::after{display:none}
@@ -420,7 +426,7 @@ html:not(.gls) :is(.lvs,.f) .seg{background:var(--fill);box-shadow:none}:is(.lvs
 .vd b{font-size:22px;line-height:28px;font-weight:700}.vd p{font-size:17px;line-height:24px}.vd small,.brk p,.hs,.ptt p{font-size:15px}.ear button{box-shadow:none;background:#fff;font-size:17px}.ear [aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor}
 /* 结果 */
 .tag b{font-size:22px;line-height:28px;font-weight:700}.tag{font-size:15px;line-height:21px}.tobk{font-size:15px}.r{border-radius:16px;box-shadow:none}th{font-size:15px}.qq{font-size:17px}
-@media(max-width:374px){#trS{margin:10px 96px 0 14px;font-size:14px;line-height:20px}.pane>h2{font-size:28px;line-height:34px}.dc em{font-size:14px}.ls .it,.rows button{padding-inline:14px}.sg p b{font-size:15px}.f{grid-template-columns:3em minmax(0,1fr);font-size:16px}}
+@media(max-width:374px){.kinds .rw{gap:6px;padding:0 12px 0 14px}.kinds .it::after{inset:-6px -3px}#trS{margin:12px 96px 0 14px;font-size:14px;line-height:20px}.pane>h2{font-size:28px;line-height:34px}.dc em{font-size:14px}.ls .it,.rows button{padding-inline:14px}.sg p b{font-size:15px}.f{grid-template-columns:3em minmax(0,1fr);font-size:16px}}
 @media(max-height:600px){.sea{height:160px}.tag b{font-size:20px;line-height:26px}.pane>h2{font-size:28px;line-height:34px}#ev h2{margin-top:4px;font-size:22px;line-height:28px}.ep{font-size:15px;line-height:20px}.vt{font-size:15px;line-height:20px}.evo.pk button{min-height:48px}.vd p{font-size:15px;line-height:21px}}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -753,9 +759,9 @@ function ck(y){return`<i class="ck${y?" y":""}" aria-hidden="true">${y?'<svg wid
 // “训练”这一页
 function drawTrain(){locks();const L=set.lv,l=inL(L),n=l.filter(pass).length,on=openL(L);
   $("trS").innerHTML="<span>"+(on?(L===3?"有嘈杂声，设置里能调":"安静的地方，慢慢听")+`<br>练到 ${HOLD} 分算过，<b>${n}</b> / ${l.length}`:`还没解锁<br>${LVN[L-1]}${openL(L-1)?(leftIn(L-1)?`还差 <b>${leftIn(L-1)}</b> 项和测评`:"通过测评就打开"):"通过了才打开"}`)+"</span>";
-  const lk=`<i class="ck"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${LOCK}"/></svg></i>`;
-  // 一类一组，一项一行，像苹果的列表：左边的圆圈是过了没有，右边是分数
-  $("trL").innerHTML=LS.lv[L].map(([sec,rows])=>`<div class="cd gp3" role="group" aria-label="${sec}"><h3>${sec}</h3><div class="ls">${rows.map(r=>`<div class="rw">${r.map(([id,name])=>{const b=set.best[id],y=on&&pass(EX[id]);return`<button class="it${on?y?" y":"":" lk"}" data-id="${id}" aria-label="${name}${on?b===undefined?"":"，"+b+" 分":"，还没解锁"}"${on?"":' aria-disabled="true"'}>${on?ck(y):lk}<b>${name}</b>${on&&b!==undefined?`<small>${b} 分</small>`:""}</button>`}).join("")}</div>`).join("")}</div></div>`).join("")+tCard(L,on);
+  const lk=`<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${LOCK}"/></svg>`;
+  // 同一种的放一行（她选的）：左边是名字，右边几个圆圈是一、二、三。过了的整个变蓝，没过的边上一段蓝，多长就是多少分
+  $("trL").innerHTML=LS.lv[L].map(([sec,rows])=>`<div class="cd gp3 kinds" role="group" aria-label="${sec}"><div class="ls">${rows.map(r=>`<div class="rw"><b>${typ(sec,r)}</b>${r.map(([id,name])=>{const b=set.best[id],y=on&&pass(EX[id]);return`<button class="it${on?y?" y":b?" p":"":" lk"}" data-id="${id}"${on&&b&&!y?` style="--p:${b}"`:""} aria-label="${name}${on?b===undefined?"":"，"+b+" 分"+(y?"，过了":""):"，还没解锁"}"${on?"":' aria-disabled="true"'}>${on?sec==="多人对话"?name.slice(0,2):name.slice(-1):lk}</button>`}).join("")}</div>`).join("")}</div></div>`).join("")+tCard(L,on);
   $("trL").querySelector(".cd").append(CAT);
   $("goN").textContent=" · "+nextUp().name}
 function hello(type){
@@ -1284,7 +1290,7 @@ function finish(){
 }
 const home=()=>{hush();voOff();pauseT();exam=-1;$("sheet").hidden=true;$("ask").hidden=true;show("start");hello();if(set.tab)cards()};
 $("go").onclick=$("horn").onclick=()=>go2(nextUp());$("redo").onclick=()=>qT>=0?goT(qT):exId?go(exId):booked().length?bookRound():go2(nextUp());
-$("trL").onclick=e=>{if(e.target.closest("#goT")){const L=set.lv;return!openL(L)?say1(lockT(L)):!done(L)?say1(`先把${LVN[L]}剩下的 ${leftIn(L)} 项练过，就能考了`):goT(L)}const b=e.target.closest(".it");if(!b)return;if(openL(set.lv))return go(b.dataset.id);say1(lockT(set.lv))};
+$("trL").onclick=e=>{if(e.target.closest("#goT")){const L=set.lv;return!openL(L)?say1(lockT(L)):!done(L)?say1(`先把${LVN[L]}剩下的 ${leftIn(L)} 项练过，就能考了`):goT(L)}const w=e.target.closest(".rw"),b=e.target.closest(".it")||w&&([...w.querySelectorAll(".it")].find(x=>!x.classList.contains("y"))||w.querySelector(".it"));if(!b)return;if(openL(set.lv))return go(b.dataset.id);say1(lockT(set.lv))};      // 点名字，就从还没过的那个开始
 $("home").onclick=$("yes").onclick=()=>{set.tab=from===3?0:from;drawSet();home()};
 $("toBk").onclick=()=>{set.tab=2;drawSet();home();$("book").scrollIntoView({block:"start"})};
 $("pgL").onclick=e=>{const p=e.target.closest(".pr"),i=e.target.closest(".pi");if(p){const L=+p.dataset.l;pgO=pgO===L?-1:L;drawProg();$("pgL").querySelector(`.pr[data-l="${L}"]`).focus({preventScroll:true})}
