@@ -366,6 +366,10 @@ html.opening{overflow:hidden}
 /* 上次点的那个：一圈淡蓝，喵听那一行也是淡蓝，写着“上次” */
 .it.lt:not(.lk),.zc.lt{box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 26%,#fff)!important}.kinds .rw.lt,.cd:not(.kinds) .ls .it.lt{background:color-mix(in srgb,var(--acc) 7%,#fff)!important;box-shadow:none!important}.kinds .rw.lt b::after,.cd:not(.kinds) .ls .it.lt b::after{content:"上次";margin-left:8px;font-size:13px;font-weight:500;color:var(--acc)}
 .kinds .it.lt{box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 38%,#fff)!important}.kinds .it.lt:not(.y):not(.p){background:#fff;color:var(--acc);font-weight:600}.smg .it.lt:not(.y),.zc.lt:not(.y):not(.n){color:var(--acc)}
+/* 点一下：圆圈变实心蓝、整行变蓝（.tap），名字飞上去（.fly） */
+.kinds .rw.tap,.cd:not(.kinds) .ls .it.tap{background:color-mix(in srgb,var(--acc) 15%,#fff)!important}.kinds .rw.tap b,.ls .it.tap b{color:var(--acc);font-weight:600}
+.kinds .it.tap,.smg .it.tap,.zc.tap{background:var(--acc)!important;color:#fff!important;transform:scale(1.16)!important;box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 30%,#fff)!important;z-index:1;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}.zc.tap{transform:scale(1.07)!important}.zc.tap small{color:#ffffffd9}
+.pkg{pointer-events:none}.fly{position:fixed;z-index:30;font-size:17px;line-height:22px;font-weight:600;white-space:nowrap;transform-origin:0 0;pointer-events:none}
 /* 分组的白卡片和列表 */
 .cd,#trL .cd,#voL .cd,#vpL .cd,#ev .cd{border-radius:26px;padding:16px;box-shadow:none}.dc{border-radius:30px;background:#fff;box-shadow:none}
 .pane h3,#trL h3,#voL h3,.stk .h3s h3,.book h3,.pg h3,#ev .cd h3{font-size:17px;line-height:22px;font-weight:600}
@@ -380,7 +384,7 @@ html.opening{overflow:hidden}
 /* 喵听：一种一行，右边是圆圈 */
 #start .kinds{margin-top:12px}#start .kinds:first-child{margin-top:14px}.kinds .rw{position:relative;display:flex;align-items:center;gap:8px;min-height:54px;padding:0 14px 0 16px;cursor:pointer;touch-action:manipulation}.kinds .rw b{flex:1;font-size:17px;line-height:22px;font-weight:400}
 .kinds .rw+.rw::before{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;background:var(--sep);transform:scaleY(.5)}
-.kinds .it,.kinds .it:active{display:grid;place-items:center;flex:none;width:40px;height:40px;min-height:0;padding:0;border-radius:50%;background:var(--fill);font-size:15px;line-height:1;font-weight:500;transition:transform .2s}.kinds .it::before{display:none!important}.kinds .it::after{content:"";position:absolute;inset:-6px -4px;width:auto;height:auto;margin:0;border:0;transform:none}.kinds .it:not(.lk):active{transform:scale(1.14);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 40%,#fff)}
+.kinds .it,.kinds .it:active{display:grid;place-items:center;flex:none;width:40px;height:40px;min-height:0;padding:0;border-radius:50%;background:var(--fill);font-size:15px;line-height:1;font-weight:500;transition:transform .2s}.kinds .it::before{display:none!important}.kinds .it::after{content:"";position:absolute;inset:-6px -4px;width:auto;height:auto;margin:0;border:0;transform:none}
 .kinds .it.p{background:radial-gradient(closest-side,#f1f1f3 calc(100% - 3.5px),#f1f1f300 calc(100% - 3px)),conic-gradient(var(--acc) calc(var(--p)*1%),#dcdce3 0)}.kinds .it.y{background:var(--acc);color:#fff;font-weight:600}
 .kinds .it.lk{background:var(--fill);color:var(--soft)}.kinds .it.lk::after{display:block}.kinds .it.lk svg{margin:0;opacity:.55}.kinds:has(.lk) .rw b{color:var(--soft)}
 .tc p,#voL .cd p{margin:0 0 14px;font-size:15px;line-height:21px}#trL .tc{margin-top:26px}#trL .tc h3{margin:0 0 6px}.tc h3 span{font-size:15px}
@@ -1300,7 +1304,26 @@ const home=()=>{hush();voOff();pauseT();exam=-1;$("sheet").hidden=true;$("ask").
 // 上次点的那个：不在屏幕里就滑过去，再轻轻跳一下
 const seen=w=>{const e=w.querySelector(".it.lt,.zc.lt");if(!e)return;const r=e.getBoundingClientRect();if(!r.height)return;if(r.top<120||r.bottom>innerHeight-110)scrollTo(0,scrollY+r.top-innerHeight*.45);mo(e,[{scale:1},{scale:1.16,offset:.4},{scale:1}],{duration:520,delay:360})};
 $("go").onclick=$("horn").onclick=()=>go2(nextUp());$("redo").onclick=()=>qT>=0?goT(qT):exId?go(exId):booked().length?bookRound():go2(nextUp());
-$("trL").onclick=e=>{if(e.target.closest("#goT")){const L=set.lv;return!openL(L)?say1(lockT(L)):!done(L)?say1(`先把${LVN[L]}剩下的 ${leftIn(L)} 项练过，就能考了`):goT(L)}const w=e.target.closest(".rw"),b=e.target.closest(".it")||w&&([...w.querySelectorAll(".it")].find(x=>!x.classList.contains("y"))||w.querySelector(".it"));if(!b)return;if(openL(set.lv))return go(b.dataset.id);say1(lockT(set.lv))};      // 点名字，就从还没过的那个开始
+// ---------- 点一下：先看清点的是哪一个，再进去。直接跳走会不知道点了哪里，也怕点错（她说的，2026 年 12 月 27 日）
+// 圆圈变实心蓝、整行变蓝，停一小下，名字从那一行飞到最上面变成标题。滑动列表的时候不会亮
+let pkT=0,dnT=0;
+const tapEl=t=>{const w=t.closest("#trL .rw");return t.closest("#trL .it,#vpL .it,#voL .it,#voL .zc")||w&&([...w.querySelectorAll(".it")].find(x=>!x.classList.contains("y"))||w.querySelector(".it"))},      // 点名字，就从还没过的那个开始
+  unTap=()=>document.querySelectorAll(".tap").forEach(e=>e.classList.remove("tap")),
+  tapOn=b=>{unTap();b.classList.add("tap");const w=b.closest(".kinds .rw");if(w)w.classList.add("tap")},
+  txtR=n=>{const r=document.createRange();r.selectNodeContents(n);return r.getBoundingClientRect()};
+$("start").addEventListener("pointerdown",e=>{const b=!e.button&&!pkT&&tapEl(e.target);clearTimeout(dnT);if(b&&!b.classList.contains("lk"))dnT=setTimeout(()=>tapOn(b),60)});
+["pointerup","pointercancel"].forEach(n=>document.addEventListener(n,()=>{clearTimeout(dnT);if(!pkT)dnT=setTimeout(()=>{if(!pkT)unTap()},n==="pointerup"?140:0)}));
+function pick(b,start){
+  if(pkT)return;clearTimeout(dnT);tapOn(b);safe(()=>navigator.vibrate&&navigator.vibrate(8));$("start").classList.add("pkg");
+  pkT=setTimeout(()=>{const t=(b.closest(".kinds .rw")||b).querySelector("b"),n=t.firstChild,r=txtR(n),z=parseFloat(getComputedStyle(t).fontSize);
+    pkT=0;$("start").classList.remove("pkg");unTap();start();
+    const pg=[$("play"),$("vo")].find(x=>!x.hidden);if(!pg||calm.matches)return;      // 先问戴没戴助听器的时候，还没进去
+    row([...pg.children].slice(1),[{opacity:0,translate:"0 18px"},{opacity:1,translate:"0 0"}],{duration:380,delay:110},50);mo(pg.querySelector(".tt .dots"),[{opacity:0},{opacity:1}],{duration:260,delay:360});
+    const p=pg.querySelector(".tt p"),h=p.firstChild;if(!h.data.startsWith(n.data))return;
+    const q=txtR(h),f=document.createElement("b"),k=z/17;f.className="fly";f.textContent=h.data;f.style.left=q.left+"px";f.style.top=q.top+"px";document.body.append(f);p.style.opacity=0;
+    const a=mo(f,[{translate:`${r.left-q.left}px ${r.top-q.top}px`,scale:k,color:"#2138c9"},{translate:"0 0",scale:1,color:"#1c1c1e"}],{duration:440,fill:"both",easing:"cubic-bezier(.3,.7,.2,1)"}),end=()=>{f.remove();p.style.opacity=""};
+    a?a.finished.then(end,end):end()},320)}
+$("trL").onclick=e=>{if(e.target.closest("#goT")){const L=set.lv;return!openL(L)?say1(lockT(L)):!done(L)?say1(`先把${LVN[L]}剩下的 ${leftIn(L)} 项练过，就能考了`):goT(L)}const b=tapEl(e.target);if(!b)return;if(openL(set.lv))return pick(b,()=>go(b.dataset.id));mo(b,[{scale:1},{scale:.88},{scale:1}],{duration:240});say1(lockT(set.lv))};
 $("home").onclick=$("yes").onclick=()=>{set.tab=from===3?0:from;drawSet();home()};
 $("toBk").onclick=()=>{set.tab=2;drawSet();home();$("book").scrollIntoView({block:"start"})};
 $("pgL").onclick=e=>{const p=e.target.closest(".pr"),i=e.target.closest(".pi");if(p){const L=+p.dataset.l;pgO=pgO===L?-1:L;drawProg();$("pgL").querySelector(`.pr[data-l="${L}"]`).focus({preventScroll:true})}
@@ -1743,7 +1766,7 @@ function drawVo(){$("voL").innerHTML=rdCards()[set.rk];
    set.pk===1?`<div class="cd smg">${PIN.ym.map((g,n)=>sg(...G[n],g[1].map(a=>a[0]),"f")).join("")}</div>`:
    VL.filter(([h])=>set.pk===2?/声调|跟读/.test(h):!/声调|跟读/.test(h)).map(([h,l])=>`<div class="cd gp3" role="group" aria-label="${h}"><h3>${h}</h3><div class="ls"><div class="rw">${l.map(([id,n])=>{const b=set.vo[id];return`<button class="it${b>=6?" y":""}${isLt(id)}" data-id="${id}">${ck(b>=6)}<b>${n}</b>${b===undefined?"":`<small>${/^v/.test(id)?"练过":b+" 个像"}</small>`}</button>`}).join("")}</div></div></div>`).join("")}
 const isLt=(id,n=0)=>set.last.v===id&&(set.last.n||0)===n?" lt":"",voPick=(id,n=0)=>{set.last.v=id;set.last.n=n;save();voGo(id,n)};
-$("vpL").onclick=e=>{const b=e.target.closest(".it");if(b)voPick(b.dataset.id)};
+$("vpL").onclick=e=>{const b=e.target.closest(".it");if(b)pick(b,()=>voPick(b.dataset.id))};
 // 发音页上面写的名字：大字是哪一个，小字是哪一类
 const voNm=id=>{const n=+id[1]-1,c=id[0],v=VL.find(g=>g[1].some(x=>x[0]===id));return/^[if]:/.test(id)?[id.slice(2),c==="i"?"声母":"韵母"]:v?[v[1].find(x=>x[0]===id)[1],v[0]]:c==="z"?[`第 ${n+1} 组`,"单字"]:c==="w"?[RD.ci[n][0],"词语"]:[RD.wen[n][0],"短文"]};
 function rdCards(){const gz=RG.zi,gc=RG.ci,sw=(k,t)=>`<button class="sw2" data-g="${k}" aria-label="换一组">${t}<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.500-4L3 9.500M3 4.500v5h5M4 13a8 8 0 0 0 14.500 4L21 14.500M21 19.500v-5h-5"/></svg></button>`,
@@ -1751,7 +1774,7 @@ function rdCards(){const gz=RG.zi,gc=RG.ci,sw=(k,t)=>`<button class="sw2" data-g
   return[`<div class="cd" role="group" aria-label="单字"><h3>第 ${gz+1} 组${sw("zi",`${gz+1} / ${RD.zi.length}`)}</h3><div class="zg">${RD.zi[gz].map((a,n)=>cell("z"+(gz+1),n,a[0],a[1])).join("")}</div></div>`,
   `<div class="cd" role="group" aria-label="词语"><h3>${RD.ci[gc][0]}${sw("ci",`${gc+1} / ${RD.ci.length}`)}</h3><div class="zg c3">${RD.ci[gc][1].map((l,n)=>cell("w"+(gc+1),n,l.map(a=>a[0]).join(""),l.map(a=>a[1]).join(" "))).join("")}</div></div>`,
   `<div class="cd gp3" role="group" aria-label="短文"><div class="ls"><div class="rw">${RD.wen.map(([n,l],k)=>{const b=set.vo["r"+(k+1)];return`<button class="it${b>=l.length?" y":""}${isLt("r"+(k+1))}" data-id="r${k+1}">${ck(b>=l.length)}<b>${n}</b><small>${b===undefined?l.length+" 句":b+" / "+l.length+" 句"}</small></button>`}).join("")}</div></div></div>`]}
-$("voL").onclick=e=>{const s=e.target.closest(".sw2"),c=e.target.closest(".zc"),b=e.target.closest(".it");if(s){const k=s.dataset.g;RG[k]=(RG[k]+1)%RD[k].length;drawVo();const g=$("voL").querySelector(".zg");row([...g.children],[{opacity:0,translate:"0 8px"},{opacity:1,translate:"0 0"}],{duration:240},12)}else if(c)voPick(c.dataset.id,+c.dataset.n);else if(b)voPick(b.dataset.id)};
+$("voL").onclick=e=>{const s=e.target.closest(".sw2"),c=e.target.closest(".zc"),b=e.target.closest(".it");if(s){const k=s.dataset.g;RG[k]=(RG[k]+1)%RD[k].length;drawVo();const g=$("voL").querySelector(".zg");row([...g.children],[{opacity:0,translate:"0 8px"},{opacity:1,translate:"0 0"}],{duration:240},12)}else if(c)pick(c,()=>voPick(c.dataset.id,+c.dataset.n));else if(b)pick(b,()=>voPick(b.dataset.id))};
 const vkey=w=>w[2]+":"+w[0];
 function voGo(id,at=0){hush();wipe();const T=/^t(\d)/.exec(id),R=/^[zwr]\d$/.test(id),N=/^[if]:/.test(id);let L;voTb=R?6:7;$("voE").textContent=R?"回到喵读":"回到喵拼";
   if(R)L=rdSet(id);else if(N)L=pinOf(id).map(a=>({s:[a],w:[[a[4].slice(3),a[1],a[4].slice(0,2)]]}));else if(T){const k=+T[1];L=k<4?mix(VO.tone[k].slice()).slice(0,8).map(w=>({k,w:[w]})):mix([0,1,2,3,0,1,2,3]).map(k=>({k}));if(k===9){const u=new Set();L.forEach(q=>{q.w=[mix(VO.tone[q.k].filter(w=>!u.has(w[0])))[0]];u.add(q.w[0][0])})}}
